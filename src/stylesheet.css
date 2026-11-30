@@ -32,6 +32,14 @@ h4,
 	margin: 0;
 	background: #e5e7eb;
 	color: #374151;
+	/* Keep footer at the bottom on short pages */
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+.site-body > main {
+	flex: 1 0 auto;
 }
 
 .skip-link {
@@ -253,7 +261,7 @@ h4,
 	line-height: 1rem;
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
-	color: #9ca3af;
+	color: #6b7280;
 }
 
 .btn-primary,
@@ -360,13 +368,13 @@ h4,
 	margin-bottom: 0.75rem;
 	font-size: 0.75rem;
 	line-height: 1rem;
-	color: #6b7280;
+	color: #374151;
 }
 
 .site-footer-credit {
 	font-size: 0.75rem;
 	line-height: 1rem;
-	color: #9ca3af;
+	color: #4b5563;
 }
 
 @media (max-width: 640px) {
@@ -468,7 +476,64 @@ h4,
 }
 
 #nav-check {
-	display: none;
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+	opacity: 0;
+}
+
+#nav-check:focus-visible ~ div .nav-menu-button {
+	outline: 3px solid #facc15;
+	outline-offset: 2px;
+	border-radius: 0.25rem;
+}
+
+@media (min-width: 768px) {
+	#nav-check {
+		display: none;
+	}
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+	outline: 3px solid var(--navy);
+	outline-offset: 2px;
+}
+
+.site-nav a:focus-visible,
+.hero-gradient a:focus-visible,
+.skip-link:focus {
+	outline: 3px solid #facc15;
+	outline-offset: 2px;
+}
+
+main[tabindex]:focus,
+main[tabindex]:focus-visible {
+	outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 }
 
 .nav-links,

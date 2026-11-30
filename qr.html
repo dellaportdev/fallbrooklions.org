@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>QR Codes | Fallbrook Ranch Lions Club</title>
+    <meta name="description" content="Make a QR code image for any web address, free. A tool from the Fallbrook Ranch Lions Club.">
+    <link rel="canonical" href="https://fallbrooklions.org/qr.html">
 
     <link href="https://fallbrooklions.org/favicon.ico" rel="shortcut icon" type="image/x-icon" />
     <link rel="preload" href="./src/tailwind.min.css" as="style" />
@@ -36,47 +38,48 @@
 <body class="site-body" id="top">
     <a href="#main" class="skip-link">Skip to main content</a>
 
-    <nav class="site-nav nav-gradient" role="navigation" aria-label="Main Navigation">
-        <input type="checkbox" id="nav-check" />
-        <div class="site-nav-inner">
-            <div class="site-nav-row">
-                <a href="./index.html#top" class="site-brand">
-                    <img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="Fallbrook Ranch Lions Club Logo" class="site-brand-logo" fetchpriority="high" style="max-width: 200px;" />
-                    <span class="brand-title">Fallbrook Ranch<br>Lions Club</span>
-                </a>
+    <nav class="site-nav nav-gradient" aria-label="Main navigation">
+		<input type="checkbox" id="nav-check" aria-label="Menu" aria-controls="nav-mobile-menu" />
+		<div class="site-nav-inner">
+			<div class="site-nav-row">
+				<a href="./index.html#top" class="site-brand">
+					<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="site-brand-logo" fetchpriority="high" />
+					<span class="brand-title">Fallbrook Ranch<br>Lions Club</span>
+				</a>
 
-                <label for="nav-check" class="nav-menu-button">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </label>
+				<label for="nav-check" class="nav-menu-button" title="Menu">
+					<i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
+				</label>
 
-                <ul class="nav-links">
-                    <li><a href="./index.html#about" class="nav-link">About</a></li>
-                    <li><a href="./index.html#volunteer" class="nav-link">Volunteer</a></li>
-                    <li><a href="./index.html#meetings" class="nav-link">Meetings</a></li>
-                    <li><a href="./calendar.html" class="nav-link">Calendar</a></li>
-                    <li>
-                        <a href="./donate.html" class="nav-donate">
-                            <i class="fa-solid fa-hand-holding-heart"></i> Donate
-                        </a>
-                    </li>
-                </ul>
-            </div>
+				<ul class="nav-links">
+					<li><a href="./index.html#about" class="nav-link">About</a></li>
+					<li><a href="./index.html#volunteer" class="nav-link">Volunteer</a></li>
+					<li><a href="./index.html#meetings" class="nav-link">Meetings</a></li>
+					<li><a href="./calendar.html" class="nav-link">Calendar</a></li>
+					<li>
+						<a href="./donate.html" class="nav-donate">
+							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
+						</a>
+					</li>
+				</ul>
+			</div>
 
-            <div class="nav-mobile">
-                <ul class="nav-mobile-list">
-                    <li><a href="./index.html#about" class="nav-mobile-link">About</a></li>
-                    <li><a href="./index.html#volunteer" class="nav-mobile-link">Volunteer</a></li>
-                    <li><a href="./index.html#meetings" class="nav-mobile-link">Meetings</a></li>
-                    <li><a href="./calendar.html" class="nav-mobile-link">Calendar</a></li>
-                    <li>
-                        <a href="./donate.html" class="nav-donate nav-donate-mobile">
-                            <i class="fa-solid fa-hand-holding-heart"></i> Donate
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+			<!-- Mobile dropdown -->
+			<div class="nav-mobile" id="nav-mobile-menu">
+				<ul class="nav-mobile-list">
+					<li><a href="./index.html#about" class="nav-mobile-link">About</a></li>
+					<li><a href="./index.html#volunteer" class="nav-mobile-link">Volunteer</a></li>
+					<li><a href="./index.html#meetings" class="nav-mobile-link">Meetings</a></li>
+					<li><a href="./calendar.html" class="nav-mobile-link">Calendar</a></li>
+					<li>
+						<a href="./donate.html" class="nav-donate nav-donate-mobile">
+							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
 
     <main id="main" class="page-main" role="main" tabindex="-1">
 		<div class="page-shell">
@@ -84,9 +87,9 @@
 
         <section class="max-w-4xl p-5 mx-auto bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
             <div class="bg-blue-50 border-b border-blue-100 px-5 py-4 sm:px-7">
-                <h2 class="text-2xl font-bold text-navy mb-2">
+                <h1 class="text-2xl font-bold text-navy mb-2">
                     Generate a QR Code Image
-                </h2>
+                </h1>
 
                 <p class="text-gray-600 leading-relaxed">
                     Generate a QR code image for any valid website address or URL. 
@@ -97,9 +100,9 @@
                 <!-- Controls -->
                 <div class="space-y-5">
                     <div>
-                        <p for="qr-text" class="block text-sm font-bold text-gray-800 mb-2">
+                        <label for="qr-text" class="block text-sm font-bold text-gray-800 mb-2">
                             Website address
-                        </p>
+                        </label>
 
                         <input id="qr-text" type="url" value="https://fallbrooklions.org" placeholder="https://example.com/page" class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200">
 
@@ -110,9 +113,9 @@
                     <br>
 
                     <div>
-                        <p for="qr-size" class="block text-sm font-bold text-gray-800 mb-2 mt-3 ">
+                        <label for="qr-size" class="block text-sm font-bold text-gray-800 mb-2 mt-3 ">
                             Image size
-                        </p>
+                        </label>
 
                         <select id="qr-size" class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200">
                             <option value="256">Small — 256 × 256 px</option>
@@ -122,7 +125,7 @@
                         </select>
                     </div>
                     <br>
-                    <fieldset class="">
+                    <fieldset aria-label="QR code colors">
                         <p class="block text-sm font-bold text-gray-800 mt-3 mb-3">
                             QR code colors
 
@@ -168,7 +171,6 @@
                         </p>
                     </fieldset>
                 </div>
-                <br>
                 <!-- Preview -->
                 <div class="flex flex-col">
                     <div class="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50 p-5">
@@ -177,7 +179,7 @@
                         </p>
 
                         <div class="flex min-h-64 w-full items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-                            <canvas id="qr-code" class="h-auto max-w-full" aria-label="Generated QR code preview"></canvas>
+                            <canvas id="qr-code" class="h-auto max-w-full" role="img" aria-label="Generated QR code preview"></canvas>
                         </div>
 
                         <p id="qr-status" class="mt-4 min-h-5 text-center text-sm text-gray-600" role="status"
@@ -188,7 +190,7 @@
                             <i class="fa-solid fa-download" aria-hidden="true"></i>
                             Download PNG
                         </button>
-                        <button id="generate-qr-button" type="button" class="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 py-3 font-bold transition-colors hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-300 mr-3" style="display:none;""><i class=" fa-solid fa-qrcode" aria-hidden="true"></i>
+                        <button id="generate-qr-button" type="button" class="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 py-3 font-bold transition-colors hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-300 mr-3" style="display:none;"><i class="fa-solid fa-qrcode" aria-hidden="true"></i>
                             Generate QR Code
                         </button>
                         <button id="reset-qr-button" type="button" class="mt-4 inline-flex cursor-pointer gap-2 rounded-lg bg-yellow-400 px-5 py-3 font-bold text-gray-900 transition-colors hover:bg-yellow-500 focus:outline-none focus:ring-2 focus:ring-yellow-300 ">
@@ -319,11 +321,12 @@
         </div>
     </main>
     <footer class="site-footer">
-        <div class="site-footer-inner">
-            <img src="https://fallbrooklions.org/images/logo/lionlogo_1500.png" alt="Lions International Logo" class="site-footer-logo" />
-            <p class="site-footer-credit">Website by <a href="https://dellaport.dev" target="_blank" class="underline">Dellaport.dev</a>, a local Lions Club member.</p>
-        </div>
-    </footer>
+		<div class="site-footer-inner">
+			<img src="./images/logo/lionlogo_300.png" alt="Lions International logo" class="site-footer-logo" loading="lazy" />
+			<p class="site-footer-text">Fallbrook Ranch Lions Club is a volunteer service organization serving Fallbrook, CA.</p>
+			<p class="site-footer-credit">Website by <a href="https://dellaport.dev" target="_blank" rel="noopener" class="underline">Dellaport.dev</a>, a local Lions Club member.</p>
+		</div>
+	</footer>
 </body>
 
 </html>

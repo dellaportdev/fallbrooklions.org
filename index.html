@@ -5,9 +5,9 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-	<title>Fallbrook Ranch Lions Club</title>
+	<title>Fallbrook Ranch Lions Club | Volunteer &amp; Donate in Fallbrook, CA</title>
 	<meta name="description"
-		content="The Fallbrook Ranch Lions Club is a volunteer organization local to Fallbrook, CA and a part of Lions International.">
+		content="The Fallbrook Ranch Lions Club is a volunteer organization local to Fallbrook, CA and a part of Lions International. Volunteer with us, attend a meeting, or donate to help local students see clearly.">
 	<meta name="author" content="Fallbrook Ranch Lions Club">
 
 	<meta property="og:title" content="Fallbrook Ranch Lions Club">
@@ -26,13 +26,28 @@
 	<script type="application/ld+json">
 		{
 			"@context":"https://schema.org",
-			"@type":"Organization",
+			"@type":"NGO",
 			"name":"Fallbrook Ranch Lions Club",
+			"description":"A volunteer service club in Fallbrook, CA and part of Lions International. Volunteer with us, attend a meeting, or donate to our Sight Campaign.",
 			"url":"https://fallbrooklions.org",
-			"logo":"https://fallbrooklions.org/images/logo/lionlogo_1500.png"
+			"logo":"https://fallbrooklions.org/images/logo/lionlogo_1500.png",
+			"areaServed":"Fallbrook, CA",
+			"address":{
+				"@type":"PostalAddress",
+				"addressLocality":"Fallbrook",
+				"addressRegion":"CA",
+				"postalCode":"92028",
+				"addressCountry":"US"
+			},
+			"parentOrganization":{
+				"@type":"Organization",
+				"name":"Lions Clubs International",
+				"url":"https://lionsclubs.org"
+			}
 		}
 	</script>
 
+	<link rel="canonical" href="https://fallbrooklions.org/">
 	<link href="https://fallbrooklions.org/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
 	<link rel="preload" href="./src/tailwind.min.css" as="style" />
@@ -64,18 +79,17 @@
 	<a href="#main" class="skip-link">Skip to main content</a>
 
 	<!-- NAV -->
-	<nav class="site-nav nav-gradient" role="navigation" aria-label="Main Navigation">
-		<input type="checkbox" id="nav-check" />
+	<nav class="site-nav nav-gradient" aria-label="Main navigation">
+		<input type="checkbox" id="nav-check" aria-label="Menu" aria-controls="nav-mobile-menu" />
 		<div class="site-nav-inner">
 			<div class="site-nav-row">
 				<a href="./index.html#top" class="site-brand">
-					<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="Lions International Logo"
-						class="site-brand-logo" fetchpriority="high" />
+					<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="site-brand-logo" fetchpriority="high" />
 					<span class="brand-title">Fallbrook Ranch<br>Lions Club</span>
 				</a>
 
-				<label for="nav-check" class="nav-menu-button">
-					<i class="fa-solid fa-bars text-xl"></i>
+				<label for="nav-check" class="nav-menu-button" title="Menu">
+					<i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
 				</label>
 
 				<ul class="nav-links">
@@ -85,14 +99,14 @@
 					<li><a href="./calendar.html" class="nav-link">Calendar</a></li>
 					<li>
 						<a href="./donate.html" class="nav-donate">
-							<i class="fa-solid fa-hand-holding-heart"></i> Donate
+							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
 						</a>
 					</li>
 				</ul>
 			</div>
 
 			<!-- Mobile dropdown -->
-			<div class="nav-mobile">
+			<div class="nav-mobile" id="nav-mobile-menu">
 				<ul class="nav-mobile-list">
 					<li><a href="./index.html#about" class="nav-mobile-link">About</a></li>
 					<li><a href="./index.html#volunteer" class="nav-mobile-link">Volunteer</a></li>
@@ -100,7 +114,7 @@
 					<li><a href="./calendar.html" class="nav-mobile-link">Calendar</a></li>
 					<li>
 						<a href="./donate.html" class="nav-donate nav-donate-mobile">
-							<i class="fa-solid fa-hand-holding-heart"></i> Donate
+							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
 						</a>
 					</li>
 				</ul>
@@ -119,7 +133,7 @@
 			<div class="home-hero-panel hero-gradient">
 				<div class="hero-circle"></div>
 				<div class="hero-circle-sm"></div>
-				<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="Fallbrook Ranch Lions Club Logo" class="opacity-90 relative z-10" style="max-height:250px;"/>
+				<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="Fallbrook Ranch Lions Club logo" class="opacity-90 relative z-10" style="max-height:250px;"/>
 				<div class="relative z-10">
 					<p class="text-xs font-bold uppercase tracking-widest text-white mb-2">Fallbrook, California
 						&middot; Est. 2025</p>
@@ -130,15 +144,15 @@
 						better place.</p>
 					<div class="flex flex-wrap justify-center md:justify-start gap-3 mt-6">
 						<a href="#volunteer" class="btn-primary">
-							<i class="fa-solid fa-hand-holding-heart"></i> Get Involved
+							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Get Involved
 						</a>
 						<a href="#meetings"
 							class="btn-ghost inline-flex items-center gap-2 bg-transparent text-md font-semibold px-4 py-2 rounded transition-colors">
-							<i class="fa-solid fa-calendar-days"></i> Upcoming Meetings
+							<i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Upcoming Meetings
 						</a>
 						<a href="./calendar.html"
 							class="btn-ghost inline-flex items-center gap-2 bg-transparent text-md font-semibold px-4 py-2 rounded transition-colors">
-							<i class="fa-solid fa-calendar-week"></i> Full Calendar
+							<i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Full Calendar
 						</a>
 					</div>
 				</div>
@@ -162,7 +176,7 @@
 				<div class="divider mt-8 mb-5"><span class="divider-label">Activity Photos</span></div>
 				<section id="gallery" class="relative">
 					<div class="mx-4">
-						<div class="swiper-container relative rounded-lg overflow-hidden bg-gray-900">
+						<div class="swiper-container relative rounded-lg overflow-hidden bg-gray-900" aria-label="Activity photo slideshow" role="region">
 							<div class="swiper-wrapper" id="activity-photos"></div>
 							<div class="swiper-button-prev" aria-label="Previous slide"></div>
 							<div class="swiper-button-next" aria-label="Next slide"></div>
@@ -183,11 +197,11 @@
 					to our Membership Chairperson, Val Fujihara.</p>
 
 				<div class="flex flex-wrap gap-3">
-					<a onclick="mailTo(event, 'Val Fujihara')" href="#" class="btn-navy site-link-button">
-						<i class="fa-solid fa-envelope"></i> Contact Val Fujihara
+					<a data-contact="Val Fujihara" href="mailto:membershipchair@fallbrooklions.org" class="btn-navy site-link-button">
+						<i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact Val Fujihara
 					</a>
 					<a href="#meetings" class="btn-outline-navy">
-						<i class="fa-solid fa-calendar-days"></i> Meeting Information
+						<i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Meeting Information
 					</a>
 				</div>
 			</section>
@@ -202,16 +216,16 @@
 
 				<div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-5 mb-6 text-md text-gray-700">
 					<div class="flex items-center gap-2">
-						<i class="fa-solid fa-calendar-check text-blue-900"></i>
+						<i class="fa-solid fa-calendar-check text-blue-900" aria-hidden="true"></i>
 						<span class="font-medium">2nd &amp; 4th Tuesday of the month</span>
 					</div>
 					<div class="flex items-center gap-2">
-						<i class="fa-solid fa-clock text-blue-900"></i>
+						<i class="fa-solid fa-clock text-blue-900" aria-hidden="true"></i>
 						<span>6:00 PM &ndash; 7:00 PM</span>
 					</div>
 					<!-- next-meeting: script writes two lines with <br>, so give it its own block -->
 					<div class="flex items-start gap-2 font-semibold text-red-700">
-						<i class="fa-solid fa-calendar-days text-red-500 mt-0.5"></i>
+						<i class="fa-solid fa-calendar-days text-red-500 mt-0.5" aria-hidden="true"></i>
 						<span id="next-meeting"></span>
 					</div>
 				</div>
@@ -220,36 +234,36 @@
 					<div>
 						<p class="font-semibold text-gray-800 mb-1">Community Health &amp; Wellness Center</p>
 						<p class="text-md text-gray-500 leading-relaxed">1636 E. Mission Rd.<br>Fallbrook, CA 92028</p>
-						<p class="text-xs text-gray-400 mt-1 mb-3">Room 4 &mdash; check signs at entrance for any
+						<p class="text-xs text-gray-500 mt-1 mb-3">Room 4 &mdash; check signs at entrance for any
 							changes.</p>
 						<div class="flex flex-wrap gap-2">
 							<a href="https://maps.app.goo.gl/Akk6pw1LT7Rgi8pY7" class="btn-navy">
-								<i class="fa-solid fa-map-marker-alt"></i> View Directions
+								<i class="fa-solid fa-map-marker-alt" aria-hidden="true"></i> View Directions
 							</a>
 							<a href="./calendar.html" class="btn-outline-navy">
-								<i class="fa-solid fa-calendar-week"></i> Full Calendar
+								<i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Full Calendar
 							</a>
 						</div>
 					</div>
 					<div class="rounded-lg overflow-hidden border border-gray-200">
-						<iframe
+						<iframe title="Map to the Community Health &amp; Wellness Center, 1636 E. Mission Rd., Fallbrook"
 							src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3331.3150181608535!2d-117.23156488789806!3d33.38894475235047!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dc7f760613f4ff%3A0x7d20d9992c2e1137!2sFRHD%20-%20Community%20Health%20%26%20Wellness%20Center!5e0!3m2!1sen!2sus!4v1732656737611!5m2!1sen!2sus"
 							class="w-full h-44 md:h-40" allowfullscreen loading="lazy"></iframe>
 					</div>
 				</div>
 
-				<button id="minutes-toggle" type="button"
+				<button id="minutes-toggle" type="button" aria-expanded="false" aria-controls="minutes-panel"
 					class="w-full flex items-center justify-between px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 mt-6 text-md font-semibold text-navy transition-colors">
 					<span>Meeting Minutes</span>
-					<i id="minutes-chevron" class="fa-solid fa-chevron-down transition-transform"></i>
+					<i id="minutes-chevron" class="fa-solid fa-chevron-down transition-transform" aria-hidden="true"></i>
 				</button>
 
-				<div id="minutes-panel" class="max-h-0 overflow-hidden transition-[max-height] duration-300">
+				<div id="minutes-panel" class="max-h-0 overflow-hidden transition-[max-height] duration-300" style="visibility:hidden;">
 					<div class="divider mt-6 mb-4"><span class="divider-label">Minutes</span></div>
-					<div id="minutes-tabs" class="flex gap-2 border-b border-gray-200 mb-4"></div>
+					<div id="minutes-tabs" class="flex gap-2 border-b border-gray-200 mb-4" role="tablist" aria-label="Minutes by year"></div>
 					<div id="minutes-panels"></div>
-					<p class="text-xs text-gray-400 mt-4">
-						Missing minutes? Contact <a onclick="mailTo(event, 'Alfonso Ramos')" href="#" class="text-blue-700 underline">Alfonso</a>.
+					<p class="text-xs text-gray-500 mt-4">
+						Missing minutes? Contact <a data-contact="Alfonso Ramos" href="mailto:president@fallbrooklions.org" class="text-blue-700 underline">Alfonso</a>.
 					</p>
 				</div>
 			</section>
@@ -259,8 +273,8 @@
 				<div class="divider mb-5"><span class="divider-label">Lions International</span></div>
 
 				<div class="flex flex-col md:flex-row gap-8 items-start">
-					<img src="https://fallbrooklions.org/images/logo/lionlogo_1500.png" alt="Lions International Logo"
-						class="h-36 w-auto flex-shrink-0 hidden md:block opacity-80" />
+					<img src="./images/logo/lionlogo_300.png" alt="Lions International logo"
+						class="h-36 w-auto flex-shrink-0 hidden md:block opacity-80" loading="lazy" />
 					<div>
 						<h2 class="text-2xl font-bold text-navy mb-3">A Global Movement of Service</h2>
 						<p class="text-md leading-relaxed text-gray-600 mb-4">For over 100 years, Lions have served
@@ -277,15 +291,15 @@
 							<li>Youth</li>
 						</ul>
 						<p class="text-md text-gray-500 mt-4">To learn more, visit <a href="https://lionsclubs.org"
-								target="_blank" class="text-blue-700 underline font-semibold">lionsclubs.org</a>.</p>
+								target="_blank" rel="noopener" class="text-blue-700 underline font-semibold">lionsclubs.org</a>.</p>
 					</div>
 				</div>
 
 				<div class="divider mt-8 mb-5"><span class="divider-label">Member Portal</span></div>
 
 				<p class="text-md text-gray-600 mb-4">Lions members, log in to your Lion Portal here.</p>
-				<a href="https://lionsinternational.my.site.com/" target="_blank" class="btn-navy site-link-button">
-					<i class="fa-solid fa-link"></i> Access Lion Portal
+				<a href="https://lionsinternational.my.site.com/" target="_blank" rel="noopener" class="btn-navy site-link-button">
+					<i class="fa-solid fa-link" aria-hidden="true"></i> Access Lion Portal
 				</a>
 			</section>
 
@@ -294,10 +308,9 @@
 
 	<footer class="site-footer">
 		<div class="site-footer-inner">
-			<img src="https://fallbrooklions.org/images/logo/lionlogo_1500.png" alt="Lions International Logo"
-				class="site-footer-logo" />
-			<p class="site-footer-credit">Website by <a href="https://dellaport.dev" target="_blank"
-					class="underline">Dellaport.dev</a>, a local Lions Club member.</p>
+			<img src="./images/logo/lionlogo_300.png" alt="Lions International logo" class="site-footer-logo" loading="lazy" />
+			<p class="site-footer-text">Fallbrook Ranch Lions Club is a volunteer service organization serving Fallbrook, CA.</p>
+			<p class="site-footer-credit">Website by <a href="https://dellaport.dev" target="_blank" rel="noopener" class="underline">Dellaport.dev</a>, a local Lions Club member.</p>
 		</div>
 	</footer>
 </body>

@@ -9,13 +9,14 @@ function renderMembers() {
         if (image) {
             const img = document.createElement('img');
             img.src = memberPhotoPath + image;
-            img.alt = name + ', ' + role;
+            img.alt = '';
             img.className = 'h-12 w-12 rounded-full object-cover border-2 border-gray';
 
             avatarWrapper.appendChild(img);
         } else {
             const icon = document.createElement('i');
             icon.className = 'fa-solid fa-user';
+            icon.setAttribute('aria-hidden', 'true');
 
             avatarWrapper.appendChild(icon);
         }
@@ -174,17 +175,19 @@ function renderMinutes(year) {
             const dt = obj.dt;
             const a = document.createElement('a');
             const fileName = `/minutes/${d}-${year2} Fallbrook Ranch Lions Club meeting minutes.pdf`;
-            a.href = fileName;
             a.target = '_blank';
 
             if (dt < todayMidnight) {
-                a.className = 'flex items-center space-x-2 whitespace-nowrap text-blue-500 hover:underline';
+                a.href = fileName;
+                a.className = 'flex items-center space-x-2 whitespace-nowrap text-blue-700 hover:underline';
             } else {
+                a.setAttribute('aria-disabled', 'true');
                 a.className = 'flex items-center space-x-2 whitespace-nowrap text-gray-400 pointer-events-none';
             }
 
             const icon = document.createElement('i');
             icon.className = 'fa-solid fa-file-pdf';
+            icon.setAttribute('aria-hidden', 'true');
             a.appendChild(icon);
 
             const span = document.createElement('span');
@@ -198,14 +201,16 @@ function renderMinutes(year) {
             if (dt < todayMidnight) {
                 fetch(fileName, { method: 'HEAD' }).then(r => {
                     if (!r.ok) {
-                        a.classList.remove('text-blue-500', 'hover:underline');
+                        a.classList.remove('text-blue-700', 'hover:underline');
                         a.classList.add('text-gray-400', 'pointer-events-none');
                         a.removeAttribute('href');
+                        a.setAttribute('aria-disabled', 'true');
                     }
                 }).catch(() => {
-                    a.classList.remove('text-blue-500', 'hover:underline');
+                    a.classList.remove('text-blue-700', 'hover:underline');
                     a.classList.add('text-gray-400', 'pointer-events-none');
                     a.removeAttribute('href');
+                    a.setAttribute('aria-disabled', 'true');
                 });
             }
         });
@@ -250,24 +255,26 @@ function renderMeetingNotices() {
 }
 
 function initSwiper() {
+    var reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     new Swiper('.swiper-container', {
         loop: true,
-        autoplay: { delay: 5000, disableOnInteraction: false },
+        autoplay: reduceMotion ? false : { delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true },
         pagination: { el: '.swiper-pagination', clickable: true },
         navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        a11y: { enabled: true },
     });
 }
 
-function mailTo(event, name) {
-    event.preventDefault();
-
-    const member = members.find(m => m.name === name);
-
-    if (member && member.email) {
-        window.location.href = 'mailto:' + member.email;
-    } else {
-        alert("We don't have an email on file for " + name + " at the time.");
-    }
+function initContactLinks() {
+    document.querySelectorAll('[data-contact]').forEach(function (a) {
+        var name = a.getAttribute('data-contact');
+        var member = members.find(function (m) { return m.name === name; });
+        if (member && member.email) {
+            a.href = 'mailto:' + member.email;
+        }
+    });
 }
 
 function initMinutesSystem() {
@@ -287,6 +294,7 @@ function initMinutesSystem() {
 
     years.forEach(function (y, i) {
         var tab = document.createElement('button');
+        tab.type = 'button';
         tab.id = 'tab-' + y;
         tab.setAttribute('role', 'tab');
         tab.setAttribute('aria-controls', 'panel-' + y);
@@ -355,18 +363,26 @@ function initMinutesSystem() {
     });
 
     if (toggle && panelEl && chevron) {
+        var hideTimer = null;
         toggle.addEventListener('click', function () {
             var isOpen = panelEl.style.maxHeight && panelEl.style.maxHeight !== '0px';
+            clearTimeout(hideTimer);
             if (isOpen) {
                 panelEl.style.maxHeight = '0px';
                 chevron.style.transform = 'rotate(0deg)';
+                toggle.setAttribute('aria-expanded', 'false');
+                hideTimer = setTimeout(function () {
+                    panelEl.style.visibility = 'hidden';
+                }, 300);
             } else {
                 if (!minutesLoadedByYear[activeYear] && typeof renderMinutes === 'function') {
                     renderMinutes(activeYear);
                     minutesLoadedByYear[activeYear] = true;
                 }
+                panelEl.style.visibility = 'visible';
                 panelEl.style.maxHeight = panelEl.scrollHeight + 'px';
                 chevron.style.transform = 'rotate(180deg)';
+                toggle.setAttribute('aria-expanded', 'true');
             }
         });
     }
@@ -406,12 +422,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initSwiper();
     initMinutesSystem();
     renderMeetingNotices();
-
-    document.querySelectorAll('img').forEach(function (img) {
-        img.addEventListener('error', function () {
-            this.style.display = 'none';
-        });
-    });
+    initContactLinks();
 
     document.querySelectorAll('[data-hideafter],[data-hidebefore]').forEach(function (el) {
         var now = new Date();

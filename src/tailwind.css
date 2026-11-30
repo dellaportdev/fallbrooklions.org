@@ -1,15 +1,6 @@
-@import "tailwindcss";
-
-@source "../*.html";
-@source "./*.js";
-
-@theme {
-	--color-navy: #014d93;
-	--color-navy-dark: #013d78;
-	--color-navy-deep: #012d5a;
-	--font-sans: "Source Sans 3", sans-serif;
-	--font-serif: "Lora", serif;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 @layer base {
 	html {

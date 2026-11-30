@@ -69,7 +69,7 @@
                         </div>
 
                         <div
-                            class="event-date-range-separator my-1 text-[0.65rem] font-black uppercase tracking-wider text-gray-400 max-sm:m-0"
+                            class="event-date-range-separator my-1 text-[0.65rem] font-black uppercase tracking-wider text-gray-500 max-sm:m-0"
                             aria-hidden="true"
                         >
                             <span class="sm:hidden">through</span>
@@ -685,7 +685,7 @@
 				:class="[
 					'group flex w-full items-start rounded-md px-1.5 py-1 text-left transition',
 					isPastEvent(event)
-						? 'text-gray-400 hover:bg-gray-100 hover:text-gray-600'
+						? 'text-gray-500 hover:bg-gray-100 hover:text-gray-700'
 						: 'text-gray-800 hover:bg-blue-50 hover:text-blue-950'
 				]"
 				@click="openEventIndexModal(event)"
