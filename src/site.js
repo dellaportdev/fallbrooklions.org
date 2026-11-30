@@ -13,6 +13,15 @@ function initSiteChrome() {
             this.style.display = 'none';
         });
     });
+
+    // Hide elements by date: data-hideafter="YYYY-MM-DDTHH:MM:SS" / data-hidebefore="..."
+    var now = new Date();
+    document.querySelectorAll('[data-hideafter],[data-hidebefore]').forEach(function (el) {
+        var hideAfter = el.getAttribute('data-hideafter');
+        var hideBefore = el.getAttribute('data-hidebefore');
+        if (hideAfter && now >= new Date(hideAfter)) el.style.display = 'none';
+        if (hideBefore && now < new Date(hideBefore)) el.style.display = 'none';
+    });
 }
 
 document.addEventListener('DOMContentLoaded', initSiteChrome);

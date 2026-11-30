@@ -423,18 +423,4 @@ document.addEventListener('DOMContentLoaded', function () {
     initMinutesSystem();
     renderMeetingNotices();
     initContactLinks();
-
-    document.querySelectorAll('[data-hideafter],[data-hidebefore]').forEach(function (el) {
-        var now = new Date();
-        var hideAfter = el.getAttribute('data-hideafter');
-        var hideBefore = el.getAttribute('data-hidebefore');
-        if (hideAfter) {
-            var afterDate = new Date(hideAfter);
-            if (now >= afterDate) el.style.display = 'none';
-        }
-        if (hideBefore) {
-            var beforeDate = new Date(hideBefore);
-            if (now < beforeDate) el.style.display = 'none';
-        }
-    });
 });
