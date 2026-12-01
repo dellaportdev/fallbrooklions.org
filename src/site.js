@@ -1,10 +1,19 @@
 function initSiteChrome() {
-    var navCheck = document.getElementById('nav-check');
-    if (navCheck) {
-        document.querySelectorAll('.nav-mobile a').forEach(function (a) {
+    var menu = document.querySelector('.hdr-menu');
+    if (menu) {
+        menu.querySelectorAll('a').forEach(function (a) {
             a.addEventListener('click', function () {
-                navCheck.checked = false;
+                menu.open = false;
             });
+        });
+        document.addEventListener('keydown', function (e) {
+            if (menu.open && (e.key === 'Escape' || e.key === 'Esc')) {
+                menu.open = false;
+                menu.querySelector('summary').focus();
+            }
+        });
+        document.addEventListener('click', function (e) {
+            if (menu.open && !menu.contains(e.target)) menu.open = false;
         });
     }
 

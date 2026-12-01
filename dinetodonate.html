@@ -56,6 +56,7 @@
     <link rel="preload" href="./src/tailwind.min.css" as="style" />
     <link rel="stylesheet" href="./src/tailwind.min.css" media="all" />
     <link rel="stylesheet" href="./src/stylesheet.css" media="all" />
+    <link rel="stylesheet" href="./src/sections.css" media="all" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
         integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -72,74 +73,106 @@
 <body class="site-body" id="top">
     <a href="#main" class="skip-link">Skip to main content</a>
 
-    <nav class="site-nav nav-gradient" aria-label="Main navigation">
-		<input type="checkbox" id="nav-check" aria-label="Menu" aria-controls="nav-mobile-menu" />
-		<div class="site-nav-inner">
-			<div class="site-nav-row">
-				<a href="./index.html#top" class="site-brand">
-					<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="site-brand-logo" fetchpriority="high" />
-					<span class="brand-title">Fallbrook Ranch<br>Lions Club</span>
+	<!-- HEADER -->
+	<header class="hdr">
+		<nav class="hdr-inner" aria-label="Main navigation">
+			<a href="./index.html#top" class="hdr-brand">
+				<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="hdr-logo" width="56" height="56" fetchpriority="high" />
+				<span class="hdr-title">Fallbrook Ranch<br>Lions Club</span>
+			</a>
+
+			<ul class="hdr-links">
+				<li><a href="./index.html#about" class="hdr-link">About</a></li>
+				<li><a href="./index.html#volunteer" class="hdr-link">Volunteer</a></li>
+				<li><a href="./index.html#meetings" class="hdr-link">Meetings</a></li>
+				<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="hdr-link" aria-current="page">Dine to Donate</a></li>
+				<li><a href="./calendar.html" class="hdr-link">Calendar</a></li>
+				<li>
+					<a href="./donate.html" class="hdr-donate">
+						<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
+					</a>
+				</li>
+			</ul>
+
+			<!-- Phone and tablet menu: a native open/close element, works without JavaScript -->
+			<details class="hdr-menu">
+				<summary class="hdr-menu-button">
+					<i class="fa-solid fa-bars hdr-icon-open" aria-hidden="true"></i>
+					<i class="fa-solid fa-xmark hdr-icon-close" aria-hidden="true"></i>
+					Menu
+				</summary>
+				<ul class="hdr-menu-list">
+					<li><a href="./index.html#about" class="hdr-menu-link">About</a></li>
+					<li><a href="./index.html#volunteer" class="hdr-menu-link">Volunteer</a></li>
+					<li><a href="./index.html#meetings" class="hdr-menu-link">Meetings</a></li>
+					<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="hdr-menu-link" aria-current="page">Dine to Donate</a></li>
+					<li><a href="./calendar.html" class="hdr-menu-link">Calendar</a></li>
+					<li class="hdr-menu-donate">
+						<a href="./donate.html" class="hdr-donate">
+							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
+						</a>
+					</li>
+				</ul>
+			</details>
+		</nav>
+	</header>
+
+	<main id="main" class="section-main" role="main" tabindex="-1">
+		<section class="band band-paper d2d" aria-labelledby="d2d-title">
+			<div class="wrap wrap-narrow">
+				<p class="kicker">Sight Campaign Fundraiser</p>
+				<h1 id="d2d-title" class="section-title">Dine to Donate at Katy's Diner</h1>
+				<p class="d2d-date">December 6&ndash;12, 2026</p>
+				<p class="d2d-copy">1415 S. Mission Rd., Fallbrook. Present this flyer to your server during any dine-in service.</p>
+
+				<a href="./files/2026-FRLC-Dine%20to%20Donate%20at%20Katys-v2-8.5x11.pdf" download aria-label="Download the Dine to Donate flyer (PDF)" class="d2d-flyer">
+					<img src="./images/photos/dinetodonate-flyer.jpg" alt="Dine to Donate at Katy's Diner flyer: December 6 through 12, 2026, 20% of dining profits support the Fallbrook Ranch Lions Club Foundation's Sight Campaign" width="1275" height="1650" />
 				</a>
 
-				<label for="nav-check" class="nav-menu-button" title="Menu">
-					<i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
-				</label>
-
-				<ul class="nav-links">
-					<li><a href="./index.html#about" class="nav-link">About</a></li>
-					<li><a href="./index.html#volunteer" class="nav-link">Volunteer</a></li>
-					<li><a href="./index.html#meetings" class="nav-link">Meetings</a></li>
-					<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="nav-link-active" aria-current="page">Dine to Donate</a></li>
-					<li><a href="./calendar.html" class="nav-link">Calendar</a></li>
-					<li>
-						<a href="./donate.html" class="nav-donate">
-							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
-						</a>
-					</li>
-				</ul>
+				<div class="actions">
+					<a href="./files/2026-FRLC-Dine%20to%20Donate%20at%20Katys-v2-8.5x11.pdf" download class="btn btn-gold">
+						<i class="fa-solid fa-download" aria-hidden="true"></i>Download Flyer (PDF)
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+	<footer class="site-footer">
+		<div class="ftr-inner">
+			<div class="ftr-brand">
+				<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="ftr-logo" width="72" height="72" loading="lazy" />
+				<div>
+					<p class="ftr-name">Fallbrook Ranch Lions Club</p>
+					<p class="ftr-text">Fallbrook Ranch Lions Club is a volunteer service organization serving Fallbrook, CA.</p>
+				</div>
 			</div>
 
-			<!-- Mobile dropdown -->
-			<div class="nav-mobile" id="nav-mobile-menu">
-				<ul class="nav-mobile-list">
-					<li><a href="./index.html#about" class="nav-mobile-link">About</a></li>
-					<li><a href="./index.html#volunteer" class="nav-mobile-link">Volunteer</a></li>
-					<li><a href="./index.html#meetings" class="nav-mobile-link">Meetings</a></li>
-					<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="nav-mobile-link-active" aria-current="page">Dine to Donate</a></li>
-					<li><a href="./calendar.html" class="nav-mobile-link">Calendar</a></li>
-					<li>
-						<a href="./donate.html" class="nav-donate nav-donate-mobile">
-							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
-						</a>
-					</li>
+			<nav class="ftr-col" aria-label="Footer">
+				<h2 class="ftr-heading">Explore</h2>
+				<ul class="ftr-links">
+					<li><a href="./index.html#about">About Us</a></li>
+					<li><a href="./index.html#volunteer">Volunteer</a></li>
+					<li><a href="./index.html#meetings">Meetings</a></li>
+					<li><a href="./calendar.html">Calendar</a></li>
+					<li><a href="./donate.html">Donate</a></li>
 				</ul>
+			</nav>
+
+			<div class="ftr-col">
+				<h2 class="ftr-heading">Meet With Us</h2>
+				<p class="ftr-text">2nd &amp; 4th Tuesday of the month<br>6:00 PM &ndash; 7:00 PM</p>
+				<p class="ftr-text">Community Health &amp; Wellness Center<br>1636 E. Mission Rd.<br>Fallbrook, CA 92028</p>
 			</div>
 		</div>
-	</nav>
 
-    <main id="main" class="page-main" role="main" tabindex="-1">
-		<div class="page-shell">
-        <section class="max-w-3xl p-5 mx-auto text-center">
-            <h1 class="text-3xl font-bold text-navy mb-2">Dine to Donate at Katy's Diner</h1>
-            <p style="font-size: 1.375rem; font-weight: 700; color: #014d93; margin-bottom: 0.25rem;">December 6&ndash;12, 2026</p>
-            <p class="text-gray-600 mb-5">1415 S. Mission Rd., Fallbrook. Present this flyer to your server during any dine-in service.</p>
-
-            <a href="./files/2026-FRLC-Dine%20to%20Donate%20at%20Katys-v2-8.5x11.pdf" download aria-label="Download the Dine to Donate flyer (PDF)">
-                <img src="./images/photos/dinetodonate-flyer.jpg" alt="Dine to Donate at Katy's Diner flyer: December 6 through 12, 2026, 20% of dining profits support the Fallbrook Ranch Lions Club Foundation's Sight Campaign" class="mx-auto w-full h-auto rounded-lg border border-gray-200 shadow-sm" width="1275" height="1650" />
-            </a>
-
-            <a href="./files/2026-FRLC-Dine%20to%20Donate%20at%20Katys-v2-8.5x11.pdf" download class="mt-5 inline-flex gap-2 rounded-lg bg-yellow-400 px-5 py-3 font-bold text-gray-900 hover:bg-yellow-500">
-                <i class="fa-solid fa-download" aria-hidden="true"></i>
-                Download Flyer (PDF)
-            </a>
-        </section>
-        </div>
-    </main>
-    <footer class="site-footer">
-		<div class="site-footer-inner">
-			<img src="./images/logo/lionlogo_300.png" alt="Lions International logo" class="site-footer-logo" loading="lazy" />
-			<p class="site-footer-text">Fallbrook Ranch Lions Club is a volunteer service organization serving Fallbrook, CA.</p>
-			<p class="site-footer-credit">Website by <a href="https://dellaport.dev" target="_blank" rel="noopener" class="underline">Dellaport.dev</a>, a local Lions Club member.</p>
+		<div class="ftr-bottom">
+			<div class="ftr-bottom-inner">
+				<a href="https://lionsclubs.org" target="_blank" rel="noopener" class="ftr-lci">
+					<img src="./images/logo/lionlogo_300.png" alt="" width="40" height="40" loading="lazy" />
+					<span>Part of Lions Clubs International</span>
+				</a>
+				<p class="ftr-credit">Website by <a href="https://dellaport.dev" target="_blank" rel="noopener">Dellaport.dev</a>, a local Lions Club member.</p>
+			</div>
 		</div>
 	</footer>
 </body>

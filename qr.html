@@ -32,62 +32,68 @@
         .page-shell {
             max-width: 76rem;
         }
+
+        /* The preview fills its box up to the chosen size and always stays square. */
+        .qr-preview {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
     </style>
 </head>
 
 <body class="site-body" id="top">
     <a href="#main" class="skip-link">Skip to main content</a>
 
-    <nav class="site-nav nav-gradient" aria-label="Main navigation">
-		<input type="checkbox" id="nav-check" aria-label="Menu" aria-controls="nav-mobile-menu" />
-		<div class="site-nav-inner">
-			<div class="site-nav-row">
-				<a href="./index.html#top" class="site-brand">
-					<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="site-brand-logo" fetchpriority="high" />
-					<span class="brand-title">Fallbrook Ranch<br>Lions Club</span>
-				</a>
+	<!-- HEADER -->
+	<header class="hdr">
+		<nav class="hdr-inner" aria-label="Main navigation">
+			<a href="./index.html#top" class="hdr-brand">
+				<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="hdr-logo" width="56" height="56" fetchpriority="high" />
+				<span class="hdr-title">Fallbrook Ranch<br>Lions Club</span>
+			</a>
 
-				<label for="nav-check" class="nav-menu-button" title="Menu">
-					<i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
-				</label>
+			<ul class="hdr-links">
+				<li><a href="./index.html#about" class="hdr-link">About</a></li>
+				<li><a href="./index.html#volunteer" class="hdr-link">Volunteer</a></li>
+				<li><a href="./index.html#meetings" class="hdr-link">Meetings</a></li>
+				<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="hdr-link">Dine to Donate</a></li>
+				<li><a href="./calendar.html" class="hdr-link">Calendar</a></li>
+				<li>
+					<a href="./donate.html" class="hdr-donate">
+						<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
+					</a>
+				</li>
+			</ul>
 
-				<ul class="nav-links">
-					<li><a href="./index.html#about" class="nav-link">About</a></li>
-					<li><a href="./index.html#volunteer" class="nav-link">Volunteer</a></li>
-					<li><a href="./index.html#meetings" class="nav-link">Meetings</a></li>
-					<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="nav-link">Dine to Donate</a></li>
-					<li><a href="./calendar.html" class="nav-link">Calendar</a></li>
-					<li>
-						<a href="./donate.html" class="nav-donate">
+			<!-- Phone and tablet menu: a native open/close element, works without JavaScript -->
+			<details class="hdr-menu">
+				<summary class="hdr-menu-button">
+					<i class="fa-solid fa-bars hdr-icon-open" aria-hidden="true"></i>
+					<i class="fa-solid fa-xmark hdr-icon-close" aria-hidden="true"></i>
+					Menu
+				</summary>
+				<ul class="hdr-menu-list">
+					<li><a href="./index.html#about" class="hdr-menu-link">About</a></li>
+					<li><a href="./index.html#volunteer" class="hdr-menu-link">Volunteer</a></li>
+					<li><a href="./index.html#meetings" class="hdr-menu-link">Meetings</a></li>
+					<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="hdr-menu-link">Dine to Donate</a></li>
+					<li><a href="./calendar.html" class="hdr-menu-link">Calendar</a></li>
+					<li class="hdr-menu-donate">
+						<a href="./donate.html" class="hdr-donate">
 							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
 						</a>
 					</li>
 				</ul>
-			</div>
-
-			<!-- Mobile dropdown -->
-			<div class="nav-mobile" id="nav-mobile-menu">
-				<ul class="nav-mobile-list">
-					<li><a href="./index.html#about" class="nav-mobile-link">About</a></li>
-					<li><a href="./index.html#volunteer" class="nav-mobile-link">Volunteer</a></li>
-					<li><a href="./index.html#meetings" class="nav-mobile-link">Meetings</a></li>
-					<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="nav-mobile-link">Dine to Donate</a></li>
-					<li><a href="./calendar.html" class="nav-mobile-link">Calendar</a></li>
-					<li>
-						<a href="./donate.html" class="nav-donate nav-donate-mobile">
-							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
-						</a>
-					</li>
-				</ul>
-			</div>
-		</div>
-	</nav>
+			</details>
+		</nav>
+	</header>
 
     <main id="main" class="page-main" role="main" tabindex="-1">
 		<div class="page-shell">
         <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
 
-        <section class="max-w-4xl p-5 mx-auto bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+        <section class="max-w-6xl p-5 mx-auto bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
             <div class="bg-blue-50 border-b border-blue-100 px-5 py-4 sm:px-7">
                 <h1 class="text-2xl font-bold text-navy mb-2">
                     Generate a QR Code Image
@@ -98,7 +104,7 @@
                 </p>
             </div>
 
-            <div class="grid gap-7 p-5 sm:p-7 lg:grid-cols-2">
+            <div class="grid gap-7 p-5 sm:p-7 lg:grid-cols-[2fr_3fr]">
                 <!-- Controls -->
                 <div class="space-y-5">
                     <div>
@@ -181,7 +187,7 @@
                         </p>
 
                         <div class="flex min-h-64 w-full items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-                            <canvas id="qr-code" class="h-auto max-w-full" role="img" aria-label="Generated QR code preview"></canvas>
+                            <canvas id="qr-code" class="qr-preview" role="img" aria-label="Generated QR code preview"></canvas>
                         </div>
 
                         <p id="qr-status" class="mt-4 min-h-5 text-center text-sm text-gray-600" role="status"
@@ -240,6 +246,11 @@
                             light: qrLightColor.value
                         }
                     });
+
+                    // The QR library sets a fixed pixel width and height; clear them so the preview can scale evenly.
+                    qrCanvas.style.width = '';
+                    qrCanvas.style.height = '';
+                    qrCanvas.style.maxWidth = qrSize.value + 'px';
 
                     qrStatus.textContent = `${qrSize.value} × ${qrSize.value} pixel QR code ready`;
                     qrStatus.className = 'mt-4 min-h-5 text-center text-sm font-semibold text-green-700';
@@ -322,11 +333,42 @@
         </script>
         </div>
     </main>
-    <footer class="site-footer">
-		<div class="site-footer-inner">
-			<img src="./images/logo/lionlogo_300.png" alt="Lions International logo" class="site-footer-logo" loading="lazy" />
-			<p class="site-footer-text">Fallbrook Ranch Lions Club is a volunteer service organization serving Fallbrook, CA.</p>
-			<p class="site-footer-credit">Website by <a href="https://dellaport.dev" target="_blank" rel="noopener" class="underline">Dellaport.dev</a>, a local Lions Club member.</p>
+	<footer class="site-footer">
+		<div class="ftr-inner">
+			<div class="ftr-brand">
+				<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="ftr-logo" width="72" height="72" loading="lazy" />
+				<div>
+					<p class="ftr-name">Fallbrook Ranch Lions Club</p>
+					<p class="ftr-text">Fallbrook Ranch Lions Club is a volunteer service organization serving Fallbrook, CA.</p>
+				</div>
+			</div>
+
+			<nav class="ftr-col" aria-label="Footer">
+				<h2 class="ftr-heading">Explore</h2>
+				<ul class="ftr-links">
+					<li><a href="./index.html#about">About Us</a></li>
+					<li><a href="./index.html#volunteer">Volunteer</a></li>
+					<li><a href="./index.html#meetings">Meetings</a></li>
+					<li><a href="./calendar.html">Calendar</a></li>
+					<li><a href="./donate.html">Donate</a></li>
+				</ul>
+			</nav>
+
+			<div class="ftr-col">
+				<h2 class="ftr-heading">Meet With Us</h2>
+				<p class="ftr-text">2nd &amp; 4th Tuesday of the month<br>6:00 PM &ndash; 7:00 PM</p>
+				<p class="ftr-text">Community Health &amp; Wellness Center<br>1636 E. Mission Rd.<br>Fallbrook, CA 92028</p>
+			</div>
+		</div>
+
+		<div class="ftr-bottom">
+			<div class="ftr-bottom-inner">
+				<a href="https://lionsclubs.org" target="_blank" rel="noopener" class="ftr-lci">
+					<img src="./images/logo/lionlogo_300.png" alt="" width="40" height="40" loading="lazy" />
+					<span>Part of Lions Clubs International</span>
+				</a>
+				<p class="ftr-credit">Website by <a href="https://dellaport.dev" target="_blank" rel="noopener">Dellaport.dev</a>, a local Lions Club member.</p>
+			</div>
 		</div>
 	</footer>
 </body>

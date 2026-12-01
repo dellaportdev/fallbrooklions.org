@@ -30,6 +30,8 @@ module.exports = {
 		),
 		extend: {
 			colors: {
+				paper: { DEFAULT: '#faf6ee', edge: '#ece4d3' },
+				gold: { DEFAULT: '#fdc700', text: '#7a4f00' },
 				navy: {
 					DEFAULT: '#014d93',
 					dark: '#013d78',

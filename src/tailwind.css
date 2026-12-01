@@ -28,179 +28,193 @@
 		@apply sr-only focus:not-sr-only;
 	}
 
-	.site-nav {
-		@apply fixed z-20 w-full shadow-lg;
-	}
-
-	.site-nav-inner {
-		@apply mx-auto max-w-5xl px-4 py-4;
-	}
-
-	.site-nav-row {
-		@apply flex items-center justify-between;
-	}
-
-	.site-brand {
-		@apply flex items-center gap-3;
-	}
-
-	.site-brand-logo {
-		@apply h-10 shrink-0 md:h-12;
-	}
-
-	.brand-title {
-		@apply text-lg font-bold leading-tight text-white;
-	}
-
-	.nav-menu-button {
-		@apply cursor-pointer select-none p-2 text-white md:hidden;
-	}
-
-	.nav-link {
-		@apply text-white transition-colors hover:text-yellow-300;
-	}
-
-	.nav-link-active {
-		@apply text-yellow-300 transition-colors;
-	}
-
-	.nav-mobile-list {
-		@apply flex list-none flex-col gap-1 pt-2 pb-1 text-sm font-semibold uppercase tracking-wide;
-	}
-
-	.nav-mobile-link {
-		@apply block py-1 text-white transition-colors hover:text-yellow-300;
-	}
-
-	.nav-mobile-link-active {
-		@apply block py-1 text-yellow-300 transition-colors;
-	}
-
-	.nav-donate {
-		@apply inline-flex items-center gap-2 rounded bg-yellow-400 px-[0.45rem] py-[0.45rem] font-bold text-navy no-underline transition-colors hover:bg-yellow-300;
-	}
-
-	.nav-donate-mobile {
-		@apply mt-1;
-	}
-
 	.page-main {
 		@apply pt-20 pb-10;
-	}
-
-	.home-main {
-		@apply pt-16 pb-8 md:pt-20;
 	}
 
 	.page-shell {
 		@apply mx-auto max-w-4xl space-y-8 px-4 mt-4;
 	}
 
-	.page-shell-wide {
-		@apply mx-auto max-w-5xl space-y-8 px-4 mt-4;
+	/* ---------- Calendar page (calendar.html and src/calendar-templates.js) ---------- */
+
+	body.calendar-modal-open {
+		overflow: hidden;
 	}
 
-	.hero-panel {
-		@apply relative overflow-hidden rounded-xl px-6 py-10 text-white md:px-10 md:py-12;
+	.calendar-control-button {
+		@apply inline-flex items-center justify-center rounded-md border-2 border-navy-deep bg-white font-semibold text-navy-deep transition;
 	}
 
-	.home-hero-panel {
-		@apply relative flex flex-col items-center gap-6 overflow-hidden rounded-xl px-6 py-10 text-center md:flex-row md:gap-10 md:px-10 md:py-12 md:text-left;
+	.calendar-control-button:hover:not(:disabled) {
+		@apply bg-navy-deep text-white;
 	}
 
-	.hero-kicker {
-		@apply mb-2 text-xs font-bold uppercase tracking-widest text-blue-200;
+	.calendar-control-button:focus-visible {
+		@apply outline-none ring-4 ring-gold;
 	}
 
-	.hero-title {
-		@apply mb-3 text-3xl font-bold leading-tight text-white md:text-4xl;
+	.calendar-control-button:disabled {
+		@apply cursor-not-allowed opacity-40;
 	}
 
-	.hero-copy {
-		@apply max-w-3xl text-lg leading-relaxed text-blue-100;
+	.calendar-filter {
+		@apply inline-flex min-h-11 cursor-pointer select-none items-center gap-2 text-base font-semibold text-gray-700;
 	}
 
-	.section-card {
-		@apply rounded-xl border border-gray-200 bg-white px-6 py-7 shadow-sm md:px-8;
+	.calendar-filter:hover {
+		@apply text-navy-deep;
 	}
 
-	.section-card-compact {
-		@apply rounded-xl border border-gray-200 bg-white px-6 py-6 shadow-sm md:px-8;
+	.calendar-filter input {
+		@apply h-5 w-5 cursor-pointer rounded border-gray-300 accent-navy-deep;
 	}
 
-	.divider {
-		@apply flex items-center gap-4;
+	.calendar-filter input:focus-visible {
+		@apply outline-none ring-4 ring-gold;
 	}
 
-	.divider-label {
-		@apply whitespace-nowrap text-xs font-bold uppercase tracking-widest text-gray-400;
+	.calendar-loading-panel {
+		@apply flex min-h-[607px] flex-col items-center justify-center gap-4 text-base font-semibold text-gray-600;
 	}
 
-	.btn-primary {
-		@apply inline-flex items-center gap-2 rounded bg-yellow-400 px-4 py-2 text-base font-bold text-blue-950 transition-colors hover:bg-yellow-300;
+	.calendar-loading-spinner {
+		@apply h-10 w-10 rounded-full border-4 border-gray-200 border-t-navy-deep;
+		animation: calendar-spin 0.8s linear infinite;
 	}
 
-	.btn-navy {
-		@apply inline-flex items-center gap-2 rounded bg-navy px-4 py-2 text-base font-semibold text-white no-underline transition-opacity;
+	@keyframes calendar-spin {
+		to {
+			transform: rotate(360deg);
+		}
 	}
 
-	.site-link-button {
-		@apply opacity-100 hover:opacity-[.85];
+	.calendar-month-nav {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(12rem, 3fr)
+			minmax(0, 1fr);
 	}
 
-	.btn-outline-navy {
-		@apply inline-flex items-center gap-2 rounded border border-navy px-4 py-2 text-base font-semibold text-navy transition-colors hover:bg-navy hover:text-white;
+	.calendar-month-label {
+		font-size: 2rem;
 	}
 
-	.donation-grid {
-		@apply grid grid-cols-1 gap-4 md:grid-cols-3;
+	.calendar-year-select-inline {
+		font-size: 1.4rem;
 	}
 
-	.donation-card {
-		@apply rounded-lg border border-gray-200 bg-gray-50 p-5;
+	.calendar-day {
+		@apply relative grid min-w-0 bg-white p-1.5 text-sm transition;
+		grid-template-columns: 1.6rem minmax(0, 1fr);
+		grid-template-rows: repeat(4, minmax(min-content, auto));
+		column-gap: 0.25rem;
+		row-gap: 0.2rem;
+		align-content: start;
+		min-height: 8.5rem;
 	}
 
-	.donation-icon {
-		@apply mb-3 text-2xl text-yellow-500;
+	.calendar-day-empty {
+		@apply bg-paper;
 	}
 
-	.tax-note-card {
-		@apply rounded-xl border border-yellow-200 bg-yellow-50 px-6 py-6 shadow-sm md:px-8;
+	.calendar-day-has-events {
+		cursor: pointer;
 	}
 
-	.calendar-toolbar {
-		@apply rounded-xl border border-gray-200 bg-white px-6 py-6 shadow-sm md:px-8;
+	.calendar-day-has-events:hover {
+		@apply bg-paper;
 	}
 
-	.calendar-year-select {
-		@apply min-w-32;
+	.calendar-day-today {
+		box-shadow: inset 0 0 0 3px #fdc700;
 	}
 
-	.calendar-grid-wrap {
-		@apply grid grid-cols-1 gap-6 xl:grid-cols-2;
+	.calendar-day-number {
+		@apply row-span-4 self-start text-center text-sm font-bold leading-none text-gray-600;
+		grid-column: 1;
+		grid-row: 1 / -1;
+		width: 1.6rem;
+		height: 1.6rem;
+		line-height: 1.6rem;
 	}
 
-	.event-card {
-		@apply rounded-xl border border-gray-200 bg-white p-5 shadow-sm;
+	.calendar-day-today .calendar-day-number {
+		@apply rounded-full bg-navy-deep text-white;
 	}
 
-	.site-footer {
-		@apply mt-4 bg-gray-300 py-10;
+	.calendar-chip {
+		@apply flex min-h-0 min-w-0 items-start gap-1 overflow-hidden rounded-md border border-solid px-2 py-1 text-left text-xs font-semibold leading-tight;
+		grid-column: 2;
+		align-self: stretch;
 	}
 
-	.site-footer-inner {
-		@apply mx-auto max-w-4xl px-4 text-center;
+	.calendar-chip i {
+		@apply mt-0.5 shrink-0;
 	}
 
-	.site-footer-logo {
-		@apply mx-auto mb-4 h-8 opacity-30;
+	.calendar-chip-label {
+		@apply min-w-0 whitespace-normal break-words;
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
 	}
 
-	.site-footer-text {
-		@apply mx-auto mb-3 max-w-xl text-xs text-gray-500;
+	.calendar-day-more {
+		@apply absolute bottom-0.5 right-1 rounded bg-white/90 px-1 text-xs font-bold text-gray-600;
 	}
 
-	.site-footer-credit {
-		@apply text-xs text-gray-400;
+	.calendar-category-badge {
+		@apply mt-0 inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wide;
+	}
+
+	.calendar-show-more {
+		@apply inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-navy-deep bg-white px-5 py-2 text-base font-semibold text-navy-deep transition;
+	}
+
+	.calendar-show-more:hover {
+		@apply bg-navy-deep text-white;
+	}
+
+	@media (max-width: 640px) {
+		.calendar-month-nav {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.calendar-month-label {
+			font-size: 1.6rem;
+		}
+
+		.calendar-year-select-inline {
+			font-size: 1.15rem;
+		}
+
+		.calendar-day {
+			@apply min-h-20 p-1;
+			grid-template-columns: 1.4rem minmax(0, 1fr);
+		}
+
+		.calendar-day-number {
+			width: 1.4rem;
+			height: 1.4rem;
+			line-height: 1.4rem;
+		}
+
+		.calendar-chip {
+			@apply justify-center px-1 py-1 text-xs;
+		}
+
+		/* Phones show only the category icon in each day; tap the day for details. */
+		.calendar-chip-label {
+			display: none;
+		}
+
+		.calendar-day-modal-backdrop {
+			@apply p-2;
+		}
+
+		.calendar-day-modal {
+			@apply max-h-[calc(100vh-1rem)] rounded-xl;
+		}
 	}
 }

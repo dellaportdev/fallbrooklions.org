@@ -1,16 +1,24 @@
+function getMemberEmail(member) {
+    if (!member || !member.email) return '';
+    if (member.email.indexOf('@') !== -1) return member.email;
+    return member.email + '@' + emailDomain;
+}
+
 function renderMembers() {
     const container = document.getElementById('members');
     container.innerHTML = '';
 
-    members.forEach(({ name, role, image }) => {
+    members.forEach(({ name, role, image, email }) => {
         const avatarWrapper = document.createElement('div');
-        avatarWrapper.className = 'h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center text-gray-400';
+        avatarWrapper.className = 'officer-photo';
 
         if (image) {
             const img = document.createElement('img');
             img.src = memberPhotoPath + image;
             img.alt = '';
-            img.className = 'h-12 w-12 rounded-full object-cover border-2 border-gray';
+            img.width = 72;
+            img.height = 72;
+            img.loading = 'lazy';
 
             avatarWrapper.appendChild(img);
         } else {
@@ -22,11 +30,11 @@ function renderMembers() {
         }
 
         const nameEl = document.createElement('p');
-        nameEl.className = 'font-semibold text-gray-800';
+        nameEl.className = 'officer-name';
         nameEl.innerText = name;
 
         const roleEl = document.createElement('p');
-        roleEl.className = 'text-gray-500 text-sm';
+        roleEl.className = 'officer-role';
 
         if (role && role.indexOf(',') !== -1) {
             roleEl.innerHTML = role.split(',').map(r => r.trim()).join('<br>');
@@ -34,13 +42,32 @@ function renderMembers() {
             roleEl.innerText = role;
         }
 
-
         const info = document.createElement('div');
         info.appendChild(nameEl);
         info.appendChild(roleEl);
 
-        const card = document.createElement('div');
-        card.className = 'flex items-center space-x-4';
+        const fullEmail = getMemberEmail({ email });
+        if (fullEmail) {
+            const emailLink = document.createElement('a');
+            emailLink.className = 'officer-email';
+            emailLink.href = 'mailto:' + fullEmail;
+            emailLink.setAttribute('aria-label', 'Email ' + name + ', ' + fullEmail);
+
+            const emailIcon = document.createElement('i');
+            emailIcon.className = 'fa-solid fa-envelope';
+            emailIcon.setAttribute('aria-hidden', 'true');
+
+            emailLink.appendChild(emailIcon);
+            // Lets a long address wrap after the @ instead of overflowing the card.
+            const at = fullEmail.indexOf('@');
+            emailLink.appendChild(document.createTextNode(fullEmail.slice(0, at + 1)));
+            emailLink.appendChild(document.createElement('wbr'));
+            emailLink.appendChild(document.createTextNode(fullEmail.slice(at + 1)));
+            info.appendChild(emailLink);
+        }
+
+        const card = document.createElement('li');
+        card.className = 'officer';
         card.appendChild(avatarWrapper);
         card.appendChild(info);
 
@@ -56,6 +83,7 @@ function renderPhotos() {
         const a = document.createElement('a');
         a.href = photoPath + file;
         a.target = '_blank';
+        a.rel = 'noopener';
         a.className = 'block';
 
         const img = document.createElement('img');
@@ -63,18 +91,11 @@ function renderPhotos() {
         img.alt = caption;
         img.className = 'mx-auto shadow-lg border-2';
 
-        a.appendChild(img);
-
-        const figcap = document.createElement('p');
-        figcap.className = 'text-center text-sm text-gray-700';
-        figcap.innerText = caption;
-
         const imgWrap = document.createElement('div');
         imgWrap.className = 'swiper-slide-img-wrap';
         imgWrap.appendChild(img);
 
         a.appendChild(imgWrap);
-        a.appendChild(figcap);
 
         const slide = document.createElement('div');
         slide.className = 'swiper-slide';
@@ -132,8 +153,9 @@ function renderNextMeetingDate() {
     const [mm, dd] = found.ds.split('-').map(Number);
     const monthName = new Date(found.year, mm - 1, 1).toLocaleString('default', { month: 'long' });
 
-    document.getElementById('next-meeting').innerHTML =
-        `Next Meeting: Tuesday, ${monthName} ${dd}`;
+    document.getElementById('next-meeting').textContent =
+        'Next Meeting: Tuesday, ' + monthName + ' ' + dd;
+    document.getElementById('next-meeting-box').removeAttribute('hidden');
 }
 
 function renderMinutes(year) {
@@ -162,7 +184,7 @@ function renderMinutes(year) {
     Object.keys(months).forEach(monthName => {
         const monthDiv = document.createElement('div');
         const h4 = document.createElement('h4');
-        h4.className = 'text-sm uppercase text-gray-500 mb-2';
+        h4.className = 'text-sm font-semibold uppercase tracking-wide text-gray-600 mb-2';
         h4.innerText = monthName;
         monthDiv.appendChild(h4);
 
@@ -237,10 +259,10 @@ function renderMeetingNotices() {
 
         if (show) {
             var div = document.createElement('div');
-            div.className = 'bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-4 rounded-md';
+            div.className = 'notice';
 
             var title = document.createElement('p');
-            title.className = 'font-bold';
+            title.className = 'notice-title';
             title.textContent = 'Notice';
 
             var msg = document.createElement('p');
@@ -260,11 +282,22 @@ function initSwiper() {
 
     new Swiper('.swiper-container', {
         loop: true,
+        speed: 800,
         autoplay: reduceMotion ? false : { delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true },
         pagination: { el: '.swiper-pagination', clickable: true },
         navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
         a11y: { enabled: true },
+        on: {
+            init: function () { showPhotoCaption(this.realIndex); },
+            slideChange: function () { showPhotoCaption(this.realIndex); }
+        }
     });
+}
+
+function showPhotoCaption(index) {
+    var el = document.getElementById('photo-caption');
+    var photo = photos[index];
+    if (el && photo) el.textContent = photo.caption;
 }
 
 function initContactLinks() {
@@ -272,7 +305,7 @@ function initContactLinks() {
         var name = a.getAttribute('data-contact');
         var member = members.find(function (m) { return m.name === name; });
         if (member && member.email) {
-            a.href = 'mailto:' + member.email;
+            a.href = 'mailto:' + getMemberEmail(member);
         }
     });
 }
@@ -300,10 +333,10 @@ function initMinutesSystem() {
         tab.setAttribute('aria-controls', 'panel-' + y);
         tab.textContent = y;
         if (i === 0) {
-            tab.className = 'px-4 py-2 text-sm font-medium border-b-2 border-blue-600 text-blue-600';
+            tab.className = 'px-4 py-2 text-base font-semibold border-b-2 border-navy text-navy';
             tab.setAttribute('aria-selected', 'true');
         } else {
-            tab.className = 'px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-600 hover:text-gray-800';
+            tab.className = 'px-4 py-2 text-base font-semibold border-b-2 border-transparent text-gray-600 hover:text-gray-800';
             tab.setAttribute('aria-selected', 'false');
         }
         minutesTabs.appendChild(tab);
@@ -315,7 +348,7 @@ function initMinutesSystem() {
         if (i !== 0) panel.classList.add('hidden');
 
         var h3 = document.createElement('h3');
-        h3.className = 'text-lg font-bold';
+        h3.className = 'text-xl font-bold';
         h3.textContent = 'Meeting Minutes ' + y;
         panel.appendChild(h3);
 
@@ -334,7 +367,7 @@ function initMinutesSystem() {
             var panel = document.getElementById('panel-' + y);
             if (!tab || !panel) return;
             if (y === year) {
-                tab.className = 'px-4 py-2 text-sm font-medium border-b-2 border-blue-600 text-blue-600';
+                tab.className = 'px-4 py-2 text-base font-semibold border-b-2 border-navy text-navy';
                 tab.setAttribute('aria-selected', 'true');
                 panel.classList.remove('hidden');
                 if (!minutesLoadedByYear[y] && typeof renderMinutes === 'function') {
@@ -342,7 +375,7 @@ function initMinutesSystem() {
                     minutesLoadedByYear[y] = true;
                 }
             } else {
-                tab.className = 'px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-600 hover:text-gray-800';
+                tab.className = 'px-4 py-2 text-base font-semibold border-b-2 border-transparent text-gray-600 hover:text-gray-800';
                 tab.setAttribute('aria-selected', 'false');
                 panel.classList.add('hidden');
             }

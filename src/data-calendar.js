@@ -49,7 +49,7 @@ const calendarEventCategories = [
 	},
 	{
 		id: 'local',
-		label: 'Community Event',
+		label: 'Around Fallbrook',
 		icon: 'fa-location-dot',
 		badgeClass: 'bg-teal-100 text-teal-900 border-teal-300'
 	},
@@ -59,6 +59,17 @@ const calendarEventCategories = [
 		icon: 'fa-shield-halved',
 		badgeClass: 'bg-navy text-gold border-gold'
 	},
+];
+
+// Filter buttons at the top of the calendar page.
+// Each button shows events from the listed categories (the "id" values above).
+// A button is hidden automatically when it has no upcoming events.
+// Holidays and observances have their own "Include holidays" checkbox instead.
+const calendarFilterGroups = [
+	{ id: 'volunteer', label: 'Volunteer & Service', icon: 'fa-people-carry-box', categories: ['service'] },
+	{ id: 'fundraiser', label: 'Fundraisers', icon: 'fa-hand-holding-heart', categories: ['fundraiser'] },
+	{ id: 'community', label: 'Around Town', icon: 'fa-people-group', categories: ['community', 'local'] },
+	{ id: 'lions', label: 'Lions Club', icon: 'fa-users', categories: ['meeting', 'club', 'district4l6'] }
 ];
 
 const calendarRecurringDatesByYear = {
@@ -108,7 +119,7 @@ const getRecurringDates = (key, years = null) => {
 	const dateGroup = calendarRecurringDatesByYear[key] || {};
 	const selectedYears = years || Object.keys(dateGroup);
 
-	return selectedYears.flatMap(year => dateGroup[year] || []);
+	return selectedYears.reduce((all, year) => all.concat(dateGroup[year] || []), []);
 };
 
 // Generates weekly YYYY-MM-DD dates without UTC date shifting.
@@ -136,6 +147,7 @@ const calendarRecurringEventSets = [
 		id: 'club-meeting',
 		title: 'Fallbrook Ranch Lions Club Meeting',
 		calendarLabel: 'Club Meeting',
+		repeatLabel: '2nd & 4th Tuesday of the month',
 		category: 'meeting',
 		startTime: '18:00',
 		endTime: '19:00',
@@ -155,7 +167,8 @@ const calendarRecurringEventSets = [
 	{
 		id: 'fallbrook-farmers-market',
 		title: 'Farmers Market Downtown on Main Ave.',
-		calendarLabel: 'Farmers Market',		
+		calendarLabel: 'Farmers Market',
+		repeatLabel: 'Every Saturday',
 		category: 'local',
 		startTime: '09:00',
 		endTime: '13:00',
@@ -249,6 +262,23 @@ const calendarSingleEvents = [
 		]
 	},
 	{
+		id: 'fallbrook-avocado-festival-2027',
+		title: 'Fallbrook Avocado Festival',
+		category: 'local',
+		start: '2027-04-18T09:00:00',
+		end: '2027-04-18T17:00:00',
+		timezone: 'America/Los_Angeles',
+		summary: 'Annual downtown Fallbrook celebration featuring avocados, local vendors, food, and community activities. Free admission.',
+		locationName: 'Downtown Fallbrook',
+		locationAddress: 'Main Avenue, Fallbrook, CA 92028',
+		links: [
+			{
+				label: 'Learn More',
+				href: 'https://www.fallbrookchamberofcommerce.org/avocado-festival/'
+			}
+		]
+	},
+	{
 		id: 'fallbrook-veterans-day-parade-2026',
 		title: 'Veterans Day Parade',
 		category: 'local',
@@ -266,6 +296,25 @@ const calendarSingleEvents = [
 			{
 				label: 'Flyer',
 				href: 'https://res.cloudinary.com/micronetonline/image/upload/q_auto,f_auto,c_limit,w_1545,h_2000/v1777411908/tenants/02941da0-874d-452c-9aa3-e2b0a80d2303/2bf4c73bbb054078a22f4ac1e98361fb/Veterans-Day-2026.png'
+			}
+		]
+	},
+	{
+		id: 'dine-to-donate-katys-2026',
+		title: "Dine to Donate at Katy's Diner",
+		calendarLabel: 'Dine to Donate',
+		category: 'fundraiser',
+		start: '2026-12-06T00:00:00',
+		end: '2026-12-12T23:59:59',
+		timezone: 'America/Los_Angeles',
+		allDay: true,
+		summary: "Eat at Katy's Diner any day from December 6 to 12 and show the flyer to your server during dine-in service. 20% of dining profits support the Fallbrook Ranch Lions Club Foundation's Sight Campaign.",
+		locationName: "Katy's Diner",
+		locationAddress: '1415 S. Mission Rd., Fallbrook, CA 92028',
+		links: [
+			{
+				label: 'Flyer & Details',
+				href: './dinetodonate.html'
 			}
 		]
 	},

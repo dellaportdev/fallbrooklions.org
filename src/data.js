@@ -1,11 +1,17 @@
 		const memberPhotoPath = './images/members/';
+
+		// Officer email: write only the part before the @ (for example 'president').
+		// The page adds the domain below, so full addresses never appear in the page source,
+		// which keeps them away from simple spam bots that scan websites for email addresses.
+		const emailDomain = 'fallbrooklions.org';
+
 		const members = [
-			{ name: 'Alfonso Ramos', 	role: 'President', 									image: 'alfonso.png', 	email: 'president@fallbrooklions.org' },
-			{ name: 'Gus Romero', 		role: 'First Vice President', 						image: 'gus.png', 		email: 'FirstVP@fallbrooklions.org' },
-			{ name: 'Sharon Zornes', 	role: 'Treasurer', 									image: 'sharon.png', 	email: 'treasurer@fallbrooklions.org' },
-			{ name: 'Karina Young', 	role: 'Secretary', 									image: 'karina.png', 	email: 'secretary@fallbrooklions.org' },
-			{ name: 'Val Fujihara', 	role: 'Membership Chairperson', 					image: 'val.png', 		email: 'membershipchair@fallbrooklions.org' },
-			{ name: 'Lorene Morris', 	role: 'Service Chairperson,Second Vice President', 	image: 'lorene.png', 	email: 'servicechair@fallbrooklions.org' },
+			{ name: 'Alfonso Ramos', 	role: 'President', 									image: 'alfonso.png', 	email: 'president' },
+			{ name: 'Gus Romero', 		role: 'First Vice President', 						image: 'gus.png', 		email: 'FirstVP' },
+			{ name: 'Sharon Zornes', 	role: 'Treasurer', 									image: 'sharon.png', 	email: 'treasurer' },
+			{ name: 'Karina Young', 	role: 'Secretary', 									image: 'karina.png', 	email: 'secretary' },
+			{ name: 'Val Fujihara', 	role: 'Membership Chairperson', 					image: 'val.png', 		email: 'membershipchair' },
+			{ name: 'Lorene Morris', 	role: 'Service Chairperson,Second Vice President', 	image: 'lorene.png', 	email: 'servicechair' },
 		];
 
 		const photoPath = 'https://fallbrooklions.org/images/photos/';
@@ -27,6 +33,11 @@
 				text: 'Happy Holidays! No more meetings for 2025.',
 				start: null,
 				end: '2026-01-01T00:00:00'
+			},
+			{
+				text: 'Happy Holidays! No more meetings for 2026. See you on Tuesday, January 12.',
+				start: '2026-11-25T00:00:00',
+				end: '2027-01-01T00:00:00'
 			}
 		]
 

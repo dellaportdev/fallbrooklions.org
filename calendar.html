@@ -17,25 +17,10 @@
 	<link rel="canonical" href="https://fallbrooklions.org/calendar.html">
 	<link href="https://fallbrooklions.org/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
-	<script>
-		tailwind = {
-			config: {
-				theme: {
-					extend: {
-						colors: {
-							navy: '#014d93'
-						},
-						fontFamily: {
-							sans: ['Source Sans 3', 'sans-serif'],
-							serif: ['Lora', 'serif']
-						}
-					}
-				}
-			}
-		};
-	</script>
-
+	<link rel="preload" href="./src/tailwind.min.css" as="style" />
+	<link rel="stylesheet" href="./src/tailwind.min.css" media="all" />
 	<link rel="stylesheet" href="./src/stylesheet.css" media="all" />
+	<link rel="stylesheet" href="./src/sections.css" media="all" />
 	<link rel="stylesheet" href="./src/calendar.css" media="all" />
     
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
@@ -48,444 +33,174 @@
 
 	<script src="./src/site.js" defer></script>
 	<script src="./src/data-calendar.js" defer></script>
-    <script src="https://unpkg.com/petite-vue@0.2.2/dist/petite-vue.iife.js" defer></script>
+    <script src="https://unpkg.com/petite-vue@0.4.1/dist/petite-vue.iife.js" defer></script>
     
 	<script src="./src/calendar-functions.js" defer></script>
     <script src="./src/calendar-templates.js" defer></script>
 	<script src="./src/calendar.js" defer></script>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style type="text/tailwindcss">
-        @layer base {
-            :root {
-                --navy: #014d93;
-                --navy-dark: #013d78;
-                --gold: #facc15;
-            }
-
-            body.calendar-modal-open {
-                overflow: hidden;
-            }
-        }
-
-        @layer components {
-            /* Reusable interactive controls */
-
-            .calendar-control-button {
-                @apply inline-flex items-center justify-center rounded-xl border-2 border-blue-200 bg-white font-black text-navy shadow-sm transition;
-            }
-
-            .calendar-control-button:hover:not(:disabled) {
-                @apply border-blue-300 bg-blue-50;
-            }
-
-            .calendar-control-button:focus-visible {
-                @apply border-navy outline-none ring-4 ring-blue-900/20;
-            }
-
-            .calendar-control-button:disabled {
-                @apply cursor-not-allowed opacity-40;
-            }
-
-            .calendar-filter {
-                @apply inline-flex cursor-pointer select-none items-center gap-2 text-sm font-semibold text-gray-600;
-            }
-
-            .calendar-filter:hover {
-                @apply text-navy;
-            }
-
-            .calendar-filter input {
-                @apply h-4 w-4 cursor-pointer rounded border-gray-300 text-navy accent-navy;
-            }
-
-            .calendar-filter input:focus-visible {
-                @apply outline-none ring-4 ring-blue-900/20;
-            }
-
-            /* Calendar loading */
-
-            .calendar-grid-loading {
-                @apply min-h-[607px];
-            }
-
-            .calendar-loading-panel {
-                @apply flex min-h-[607px] flex-col items-center justify-center gap-4 text-sm font-semibold text-gray-500;
-            }
-
-            .calendar-loading-spinner {
-                @apply h-10 w-10 rounded-full border-4 border-gray-200 border-t-blue-700;
-                animation: calendar-spin 0.8s linear infinite;
-            }
-
-            @keyframes calendar-spin {
-                to {
-                    transform: rotate(360deg);
-                }
-            }
-
-            /* Calendar navigation requiring custom sizing */
-
-            .calendar-month-nav {
-                grid-template-columns:
-                    minmax(0, 1fr)
-                    minmax(12rem, 3fr)
-                    minmax(0, 1fr);
-            }
-
-            .calendar-month-label {
-                font-size: clamp(1.45rem, 4vw, 2.15rem);
-            }
-
-            .calendar-year-select-inline {
-                font-size: clamp(1.15rem, 3vw, 1.55rem);
-            }
-
-            /* Dynamic calendar cells */
-
-            .calendar-day {
-                @apply relative grid min-w-0 bg-white p-1.5 text-sm transition;
-                grid-template-columns: 1.25rem minmax(0, 1fr);
-                grid-template-rows: repeat(4, minmax(min-content, auto));
-                column-gap: 0.25rem;
-                row-gap: 0.2rem;
-                align-content: start;
-                min-height: 9rem;
-            }
-
-            .calendar-day-number {
-                @apply row-span-4 self-start text-center text-xs font-black leading-none text-gray-500;
-                grid-column: 1;
-                grid-row: 1 / -1;
-                padding-top: 0.25rem;
-            }
-
-            .calendar-chip {
-                @apply flex min-h-0 min-w-0 items-start gap-1 overflow-hidden rounded-lg border border-solid px-2 py-1 text-left text-xs font-bold leading-tight;
-                grid-column: 2;
-                align-self: stretch;
-            }
-
-            .calendar-chip i {
-                @apply mt-0.5 shrink-0;
-            }
-
-            .calendar-chip-label {
-                @apply min-w-0 whitespace-normal break-words;
-                display: -webkit-box;
-                overflow: hidden;
-                -webkit-box-orient: vertical;
-            }
-
-            .calendar-day-more {
-                @apply absolute bottom-0.5 right-1 rounded bg-white/90 px-1 text-[0.6rem] font-black text-gray-500;
-            }
-
-            /* Shared event components */
-
-            .calendar-category-badge {
-                @apply inline-flex shrink-0 items-center mt-0 gap-2 rounded-full border px-3 py-1 text-xs font-black uppercase tracking-wide;
-            }
-
-            .event-card {
-                @apply min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm;
-            }
-
-            .event-card-with-date {
-                @apply grid items-start gap-4 p-4;
-                grid-template-columns: 6.75rem minmax(0, 1fr);
-            }
-
-            .major-event-card {
-                @apply border-l-4 border-l-blue-700;
-            }
-
-            .event-card-past {
-                @apply opacity-70;
-            }
-
-            .event-date-rail,
-            .minor-event-date {
-                @apply cursor-pointer appearance-none border text-center transition;
-                font: inherit;
-            }
-
-            .event-date-rail:hover,
-            .minor-event-date:hover {
-                filter: saturate(1.15) brightness(0.97);
-            }
-
-            .event-date-rail:focus-visible,
-            .minor-event-date:focus-visible {
-                @apply outline-none ring-4 ring-blue-900/20;
-            }
-
-            .event-date-rail {
-                @apply flex h-fit w-full flex-col items-center justify-center self-start rounded-xl px-2 py-3 text-gray-800;
-            }
-
-            .event-date-rail-time {
-                overflow-wrap: normal;
-                word-break: normal;
-            }
-
-            .event-date-range .event-date-rail-day {
-                @apply text-2xl;
-            }
-
-            .event-card-past .event-date-rail {
-                @apply bg-gray-100 text-gray-500;
-            }
-
-            .event-link-button {
-                @apply inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white px-3 py-2 text-sm font-black text-navy shadow-sm transition;
-            }
-
-            .event-link-button:hover {
-                @apply bg-navy text-white;
-            }
-
-            .event-link-button:focus-visible {
-                @apply outline-none ring-4 ring-blue-900/20;
-            }
-
-            .minor-event-card {
-                @apply grid min-w-0 items-center gap-3 rounded-xl border border-gray-200 bg-white p-3;
-                grid-template-columns: 3.75rem minmax(0, 1fr);
-            }
-
-            .minor-event-card-past {
-                @apply opacity-60;
-            }
-
-            .minor-event-date {
-                @apply flex h-14 w-full flex-col items-center justify-center rounded-lg;
-            }
-
-            /* Spacing between generated month groups */
-
-            .calendar-continuing-month + .calendar-continuing-month {
-                @apply mt-8;
-            }
-
-            @media (max-width: 640px) {
-                .calendar-month-nav {
-                    grid-template-columns: repeat(2, minmax(0, 1fr));
-                }
-
-                .calendar-month-label {
-                    font-size: clamp(1.2rem, 7vw, 1.75rem);
-                }
-
-                .calendar-year-select-inline {
-                    font-size: clamp(1rem, 5vw, 1.25rem);
-                }
-
-                .calendar-day {
-                    @apply min-h-20 p-1.5;
-                }
-
-                .calendar-chip {
-                    @apply px-1.5 py-1 text-[0.65rem];
-                }
-
-                .event-card-with-date {
-                    @apply grid-cols-1 gap-0 p-0;
-                    grid-template-columns: minmax(0, 1fr);
-                }
-
-                .event-date-rail {
-                    @apply min-h-0 items-stretch rounded-none border-0 border-b border-gray-200 px-4 py-3 text-left;
-                }
-
-                .event-date-single {
-                    @apply grid grid-cols-[auto_auto] items-end justify-start gap-x-2;
-                }
-
-                .event-date-single .event-date-rail-month {
-                    @apply col-start-1 row-start-1;
-                }
-
-                .event-date-single .event-date-rail-day {
-                    @apply col-start-1 row-start-2 mt-0 text-3xl;
-                }
-
-                .event-date-single .event-date-rail-weekday {
-                    @apply col-start-2 row-start-2 mb-1 mt-0 self-end;
-                }
-
-                .event-date-range {
-                    @apply grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3;
-                }
-
-                .event-date-range-separator {
-                    @apply m-0 self-center;
-                }
-
-                .event-date-range .event-date-rail-day {
-                    @apply mt-0 text-3xl;
-                }
-
-                .event-date-rail-time {
-                    @apply mt-3 w-full border-l-0 border-t border-gray-200 pl-0 pt-3 text-center;
-                }
-
-                .minor-event-card {
-                    @apply gap-2 p-2.5;
-                    grid-template-columns: 3.25rem minmax(0, 1fr);
-                }
-
-                .minor-event-date {
-                    @apply h-12;
-                }
-
-                .calendar-day-modal-backdrop {
-                    @apply p-2;
-                }
-
-                .calendar-day-modal {
-                    @apply max-h-[calc(100vh-1rem)] rounded-xl;
-                }
-            }
-        }
-
-        @layer utilities {
-            .text-navy {
-                color: var(--navy);
-            }
-
-            .bg-navy {
-                background-color: var(--navy);
-            }
-
-            .border-navy {
-                border-color: var(--navy);
-            }
-
-            .accent-navy {
-                accent-color: var(--navy);
-            }
-
-            .hover-bg-navy:hover {
-                background-color: var(--navy-dark);
-            }
-
-            .text-gold {
-                color: var(--gold);
-            }
-
-            .bg-gold {
-                background-color: var(--gold);
-            }
-
-            .border-gold {
-                border-color: var(--gold);
-            }
-        }
-    </style>
 </head>
 
 <body class="site-body" id="top">
     <a href="#main" class="skip-link">Skip to main content</a>
 
-    <nav class="site-nav nav-gradient" aria-label="Main navigation">
-		<input type="checkbox" id="nav-check" aria-label="Menu" aria-controls="nav-mobile-menu" />
-		<div class="site-nav-inner">
-			<div class="site-nav-row">
-				<a href="./index.html#top" class="site-brand">
-					<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="site-brand-logo" fetchpriority="high" />
-					<span class="brand-title">Fallbrook Ranch<br>Lions Club</span>
-				</a>
+	<!-- HEADER -->
+	<header class="hdr">
+		<nav class="hdr-inner" aria-label="Main navigation">
+			<a href="./index.html#top" class="hdr-brand">
+				<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="hdr-logo" width="56" height="56" fetchpriority="high" />
+				<span class="hdr-title">Fallbrook Ranch<br>Lions Club</span>
+			</a>
 
-				<label for="nav-check" class="nav-menu-button" title="Menu">
-					<i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
-				</label>
+			<ul class="hdr-links">
+				<li><a href="./index.html#about" class="hdr-link">About</a></li>
+				<li><a href="./index.html#volunteer" class="hdr-link">Volunteer</a></li>
+				<li><a href="./index.html#meetings" class="hdr-link">Meetings</a></li>
+				<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="hdr-link">Dine to Donate</a></li>
+				<li><a href="./calendar.html" class="hdr-link" aria-current="page">Calendar</a></li>
+				<li>
+					<a href="./donate.html" class="hdr-donate">
+						<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
+					</a>
+				</li>
+			</ul>
 
-				<ul class="nav-links">
-					<li><a href="./index.html#about" class="nav-link">About</a></li>
-					<li><a href="./index.html#volunteer" class="nav-link">Volunteer</a></li>
-					<li><a href="./index.html#meetings" class="nav-link">Meetings</a></li>
-					<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="nav-link">Dine to Donate</a></li>
-					<li><a href="./calendar.html" class="nav-link-active" aria-current="page">Calendar</a></li>
-					<li>
-						<a href="./donate.html" class="nav-donate">
+			<!-- Phone and tablet menu: a native open/close element, works without JavaScript -->
+			<details class="hdr-menu">
+				<summary class="hdr-menu-button">
+					<i class="fa-solid fa-bars hdr-icon-open" aria-hidden="true"></i>
+					<i class="fa-solid fa-xmark hdr-icon-close" aria-hidden="true"></i>
+					Menu
+				</summary>
+				<ul class="hdr-menu-list">
+					<li><a href="./index.html#about" class="hdr-menu-link">About</a></li>
+					<li><a href="./index.html#volunteer" class="hdr-menu-link">Volunteer</a></li>
+					<li><a href="./index.html#meetings" class="hdr-menu-link">Meetings</a></li>
+					<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="hdr-menu-link">Dine to Donate</a></li>
+					<li><a href="./calendar.html" class="hdr-menu-link" aria-current="page">Calendar</a></li>
+					<li class="hdr-menu-donate">
+						<a href="./donate.html" class="hdr-donate">
 							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
 						</a>
 					</li>
 				</ul>
+			</details>
+		</nav>
+	</header>
+
+	<main id="main" class="section-main" role="main" tabindex="-1">
+
+		<!-- HERO -->
+		<section class="hero hero-compact band-paper" aria-labelledby="calendar-title">
+			<div class="wrap wrap-wide">
+				<p class="kicker">Fallbrook Ranch Lions Club</p>
+				<h1 id="calendar-title" class="hero-title">Events Calendar</h1>
+				<p class="hero-lede">Club meetings, fundraisers, service projects, and community events around
+					Fallbrook.</p>
+			</div>
+		</section>
+
+		<!-- EVENTS: list or month view -->
+		<section class="band band-white cal-band" aria-labelledby="events-title">
+			<div class="wrap wrap-wide">
+				<div class="cal-toolbar">
+					<h2 id="events-title" class="section-title cal-title"
+						v-text="view === 'month' ? 'Month View' : 'Coming Up'">Coming Up</h2>
+
+					<div class="cal-view-switch" role="group" aria-label="How to show events">
+						<button type="button" class="cal-view-btn" :aria-pressed="view === 'list' ? 'true' : 'false'"
+							@click="setView('list')">
+							<i class="fa-solid fa-list" aria-hidden="true"></i>List
+						</button>
+						<button type="button" class="cal-view-btn" :aria-pressed="view === 'month' ? 'true' : 'false'"
+							@click="setView('month')">
+							<i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Month
+						</button>
+					</div>
+				</div>
+
+				<div class="cal-filters" role="group" aria-label="Show events by type">
+					<button type="button" class="cal-chip" :aria-pressed="activeFilter === 'all' ? 'true' : 'false'"
+						@click="setFilter('all')">All events</button>
+					<button v-for="group in filterGroups" type="button" class="cal-chip"
+						:aria-pressed="activeFilter === group.id ? 'true' : 'false'" @click="setFilter(group.id)">
+						<i aria-hidden="true" :class="'fa-solid ' + group.icon"></i>{{ group.label }}
+					</button>
+					<label class="calendar-filter cal-holiday-toggle">
+						<input type="checkbox" v-model="showHolidays">
+						<span>Include holidays</span>
+					</label>
+				</div>
+
+				<noscript>
+					<p class="cal-noscript">This calendar needs JavaScript turned on. You can also see our meeting
+						times on the <a href="./index.html#meetings" class="text-link">home page</a>.</p>
+				</noscript>
+
+				<div v-show="view === 'list'" id="calendar-agenda" class="cal-agenda">
+					<div class="calendar-loading-panel cal-loading-short">
+						<div class="calendar-loading-spinner" aria-hidden="true"></div>
+						<p>Loading events...</p>
+					</div>
+				</div>
+
+				<div v-show="view === 'month'" id="calendar-grid" class="cal-frame"></div>
+			</div>
+		</section>
+
+		<!-- EARLIER THIS YEAR -->
+		<section class="band band-paper band-tight" aria-labelledby="past-title">
+			<div class="wrap wrap-wide">
+				<details class="past-panel">
+					<summary class="past-summary">
+						<h2 id="past-title" class="past-heading">Earlier in <span v-text="pastYear"></span>
+							<span class="past-count" v-text="'(' + pastEventsThisYear.length + ' events)'"></span></h2>
+					</summary>
+					<div id="calendar-past"></div>
+				</details>
+			</div>
+		</section>
+
+		<div id="calendar-modal"></div>
+
+	</main>
+
+	<footer class="site-footer">
+		<div class="ftr-inner">
+			<div class="ftr-brand">
+				<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="ftr-logo" width="72" height="72" loading="lazy" />
+				<div>
+					<p class="ftr-name">Fallbrook Ranch Lions Club</p>
+					<p class="ftr-text">Fallbrook Ranch Lions Club is a volunteer service organization serving Fallbrook, CA.</p>
+				</div>
 			</div>
 
-			<!-- Mobile dropdown -->
-			<div class="nav-mobile" id="nav-mobile-menu">
-				<ul class="nav-mobile-list">
-					<li><a href="./index.html#about" class="nav-mobile-link">About</a></li>
-					<li><a href="./index.html#volunteer" class="nav-mobile-link">Volunteer</a></li>
-					<li><a href="./index.html#meetings" class="nav-mobile-link">Meetings</a></li>
-					<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="nav-mobile-link">Dine to Donate</a></li>
-					<li><a href="./calendar.html" class="nav-mobile-link-active" aria-current="page">Calendar</a></li>
-					<li>
-						<a href="./donate.html" class="nav-donate nav-donate-mobile">
-							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
-						</a>
-					</li>
+			<nav class="ftr-col" aria-label="Footer">
+				<h2 class="ftr-heading">Explore</h2>
+				<ul class="ftr-links">
+					<li><a href="./index.html#about">About Us</a></li>
+					<li><a href="./index.html#volunteer">Volunteer</a></li>
+					<li><a href="./index.html#meetings">Meetings</a></li>
+					<li><a href="./calendar.html">Calendar</a></li>
+					<li><a href="./donate.html">Donate</a></li>
 				</ul>
+			</nav>
+
+			<div class="ftr-col">
+				<h2 class="ftr-heading">Meet With Us</h2>
+				<p class="ftr-text">2nd &amp; 4th Tuesday of the month<br>6:00 PM &ndash; 7:00 PM</p>
+				<p class="ftr-text">Community Health &amp; Wellness Center<br>1636 E. Mission Rd.<br>Fallbrook, CA 92028</p>
 			</div>
 		</div>
-	</nav>
 
-    <main id="main" class="page-main" role="main" tabindex="-1">
-        <div class="page-shell-wide">
-            <section class="hero-panel hero-gradient">
-                <p class="hero-kicker">Fallbrook Ranch Lions Club</p>
-                <h1 class="hero-title">Events Calendar</h1>
-
-                <p class="hero-copy">
-                    Club meetings, fundraisers, service projects, and community events around Fallbrook.
-                </p>
-            </section>
-
-            <div id="calendar-grid"
-                class="calendar-grid-loading overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-                <div class="calendar-loading-panel">
-                    <div class="calendar-loading-spinner" aria-hidden="true"></div>
-                    <p>Loading calendar...</p>
-                </div>
-            </div>
-
-            <section class="section-card-compact" aria-label="Upcoming calendar events">
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3"
-                    aria-label="Filter calendar events">
-                    <label class="calendar-filter">
-                        <input type="checkbox" v-model="showRecurringEvents">
-                        <span>Recurring events</span>
-                    </label>
-
-                    <label class="calendar-filter">
-                        <input type="checkbox" v-model="showHolidayEvents">
-                        <span>Holidays and observances</span>
-                    </label>
-                </div>
-
-                <div class="divider calendar-details-divider my-4">
-                    <span class="divider-label">Events List 2026</span>
-                </div>
-
-                <div id="event-list"></div>
-
-                <div class="divider calendar-details-divider my-4">
-                    <span class="divider-label">Event Calendar 2026</span>
-                </div>
-
-                <div id="calendar-list"></div>
-            </section>
-        </div>
-    </main>
-
-    <footer class="site-footer">
-		<div class="site-footer-inner">
-			<img src="./images/logo/lionlogo_300.png" alt="Lions International logo" class="site-footer-logo" loading="lazy" />
-			<p class="site-footer-text">Fallbrook Ranch Lions Club is a volunteer service organization serving Fallbrook, CA.</p>
-			<p class="site-footer-credit">Website by <a href="https://dellaport.dev" target="_blank" rel="noopener" class="underline">Dellaport.dev</a>, a local Lions Club member.</p>
+		<div class="ftr-bottom">
+			<div class="ftr-bottom-inner">
+				<a href="https://lionsclubs.org" target="_blank" rel="noopener" class="ftr-lci">
+					<img src="./images/logo/lionlogo_300.png" alt="" width="40" height="40" loading="lazy" />
+					<span>Part of Lions Clubs International</span>
+				</a>
+				<p class="ftr-credit">Website by <a href="https://dellaport.dev" target="_blank" rel="noopener">Dellaport.dev</a>, a local Lions Club member.</p>
+			</div>
 		</div>
 	</footer>
 </body>

@@ -33,181 +33,223 @@
     <script data-goatcounter="https://lionsclub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 	<script src="./src/site.js" defer></script>
+	<link rel="stylesheet" href="./src/sections.css" media="all" />
 	<link rel="stylesheet" href="./src/donate.css" media="all" />
 </head>
 <body class="site-body" id="top">
 	<a href="#main" class="skip-link">Skip to main content</a>
 
-	<nav class="site-nav nav-gradient" aria-label="Main navigation">
-		<input type="checkbox" id="nav-check" aria-label="Menu" aria-controls="nav-mobile-menu" />
-		<div class="site-nav-inner">
-			<div class="site-nav-row">
-				<a href="./index.html#top" class="site-brand">
-					<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="site-brand-logo" fetchpriority="high" />
-					<span class="brand-title">Fallbrook Ranch<br>Lions Club</span>
-				</a>
+	<!-- HEADER -->
+	<header class="hdr">
+		<nav class="hdr-inner" aria-label="Main navigation">
+			<a href="./index.html#top" class="hdr-brand">
+				<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="hdr-logo" width="56" height="56" fetchpriority="high" />
+				<span class="hdr-title">Fallbrook Ranch<br>Lions Club</span>
+			</a>
 
-				<label for="nav-check" class="nav-menu-button" title="Menu">
-					<i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
-				</label>
+			<ul class="hdr-links">
+				<li><a href="./index.html#about" class="hdr-link">About</a></li>
+				<li><a href="./index.html#volunteer" class="hdr-link">Volunteer</a></li>
+				<li><a href="./index.html#meetings" class="hdr-link">Meetings</a></li>
+				<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="hdr-link">Dine to Donate</a></li>
+				<li><a href="./calendar.html" class="hdr-link">Calendar</a></li>
+				<li>
+					<a href="./donate.html" class="hdr-donate" aria-current="page">
+						<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
+					</a>
+				</li>
+			</ul>
 
-				<ul class="nav-links">
-					<li><a href="./index.html#about" class="nav-link">About</a></li>
-					<li><a href="./index.html#volunteer" class="nav-link">Volunteer</a></li>
-					<li><a href="./index.html#meetings" class="nav-link">Meetings</a></li>
-					<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="nav-link">Dine to Donate</a></li>
-					<li><a href="./calendar.html" class="nav-link">Calendar</a></li>
-					<li>
-						<a href="./donate.html" class="nav-donate" aria-current="page">
+			<!-- Phone and tablet menu: a native open/close element, works without JavaScript -->
+			<details class="hdr-menu">
+				<summary class="hdr-menu-button">
+					<i class="fa-solid fa-bars hdr-icon-open" aria-hidden="true"></i>
+					<i class="fa-solid fa-xmark hdr-icon-close" aria-hidden="true"></i>
+					Menu
+				</summary>
+				<ul class="hdr-menu-list">
+					<li><a href="./index.html#about" class="hdr-menu-link">About</a></li>
+					<li><a href="./index.html#volunteer" class="hdr-menu-link">Volunteer</a></li>
+					<li><a href="./index.html#meetings" class="hdr-menu-link">Meetings</a></li>
+					<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="hdr-menu-link">Dine to Donate</a></li>
+					<li><a href="./calendar.html" class="hdr-menu-link">Calendar</a></li>
+					<li class="hdr-menu-donate">
+						<a href="./donate.html" class="hdr-donate" aria-current="page">
 							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
 						</a>
 					</li>
 				</ul>
-			</div>
+			</details>
+		</nav>
+	</header>
 
-			<!-- Mobile dropdown -->
-			<div class="nav-mobile" id="nav-mobile-menu">
-				<ul class="nav-mobile-list">
-					<li><a href="./index.html#about" class="nav-mobile-link">About</a></li>
-					<li><a href="./index.html#volunteer" class="nav-mobile-link">Volunteer</a></li>
-					<li><a href="./index.html#meetings" class="nav-mobile-link">Meetings</a></li>
-					<li data-hideafter="2026-12-13T00:00:00"><a href="./dinetodonate.html" class="nav-mobile-link">Dine to Donate</a></li>
-					<li><a href="./calendar.html" class="nav-mobile-link">Calendar</a></li>
-					<li>
-						<a href="./donate.html" class="nav-donate nav-donate-mobile" aria-current="page">
-							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Donate
+	<main id="main" class="section-main" role="main" tabindex="-1">
+
+		<!-- HERO -->
+		<section class="hero band-paper" aria-labelledby="donate-title">
+			<div class="wrap hero-grid">
+				<div class="hero-text">
+					<p class="kicker">Sight Campaign</p>
+					<h1 id="donate-title" class="hero-title">Helping Students See to Succeed</h1>
+					<p class="hero-lede">Clear vision can be life changing. Your donation helps provide eye exams,
+						eyeglasses, and essential vision services for local students who need support to succeed in
+						school.</p>
+					<div class="actions">
+						<a href="https://givebutter.com/vVKfD5" target="_blank" rel="noopener" class="btn btn-gold">
+							<i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>Donate on Givebutter
+						</a>
+						<a href="#eyeglass-donations" class="btn btn-line">
+							<i class="fa-solid fa-glasses" aria-hidden="true"></i>Donate Used Eyeglasses
+						</a>
+					</div>
+				</div>
+
+				<figure class="qr-card">
+					<img src="./images/qr/sight-campaign.png" alt="QR code linking to this Sight Campaign page"
+						class="qr-card-image" width="208" height="208">
+					<figcaption class="qr-card-caption">Save this code to share this page with others</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<!-- HOW YOUR GIFT HELPS -->
+		<section id="how-your-gift-helps" class="band band-white" aria-labelledby="help-title">
+			<div class="wrap">
+				<p class="kicker">How You Can Help</p>
+				<h2 id="help-title" class="section-title">Support a local child&rsquo;s vision care</h2>
+				<div class="prose">
+					<p>You can help a local child see more clearly and reach their full potential. Any amount you can
+						give helps.</p>
+				</div>
+
+				<ul class="impact-grid">
+					<li class="impact-card">
+						<span class="impact-icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
+						<p class="impact-amount">$25</p>
+						<p class="impact-text">Can help offset the cost of a vision screening.</p>
+					</li>
+					<li class="impact-card">
+						<span class="impact-icon"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></span>
+						<p class="impact-amount">$50</p>
+						<p class="impact-text">Can contribute toward an eye exam.</p>
+					</li>
+					<li class="impact-card">
+						<span class="impact-icon"><i class="fa-solid fa-glasses" aria-hidden="true"></i></span>
+						<p class="impact-amount">$100</p>
+						<p class="impact-text">Can help provide a complete exam and a pair of glasses.</p>
+					</li>
+				</ul>
+
+				<div class="give-panel band-navy">
+					<h3 class="sub-title">Give through our Sight Campaign page</h3>
+					<p>Donations made through the Fallbrook Ranch Lions Club Foundation support local student vision
+						care through the Fallbrook Ranch Lions Club.</p>
+					<div class="actions">
+						<a href="https://givebutter.com/vVKfD5" target="_blank" rel="noopener" class="btn btn-gold">
+							<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Donate on Givebutter
+						</a>
+						<a href="./files/FRLC Sight Campaign.pdf" target="_blank" rel="noopener" class="btn btn-line">
+							<i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Sight Campaign Flyer
+						</a>
+						<a href="./files/FRLC Sight Campaign-Spanish.pdf" target="_blank" rel="noopener"
+							class="btn btn-line" hreflang="es" lang="es">
+							<i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Folleto en Espa&ntilde;ol
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- EYEGLASS DONATIONS -->
+		<section id="eyeglass-donations" class="band band-paper" aria-labelledby="eyeglass-title">
+			<div class="wrap">
+				<p class="kicker">Eyeglass Donations</p>
+				<h2 id="eyeglass-title" class="section-title">Donate your used eyeglasses</h2>
+				<div class="prose">
+					<p>Fallbrook Ranch Lions Club can take your used eyeglasses. Donated glasses are sorted, refurbished,
+						and given free to patients who receive vision screenings.</p>
+					<p>Drop them off at any of our donation boxes:</p>
+				</div>
+
+				<ul class="dropoff-grid">
+					<li class="dropoff-card">
+						<span class="dropoff-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+						<p class="dropoff-name">Major Market</p>
+						<a href="https://maps.app.goo.gl/4CL1fu9BAEUeZvp2A" class="text-link" target="_blank" rel="noopener">
+							845 S. Main Ave. Fallbrook
+						</a>
+					</li>
+					<li class="dropoff-card">
+						<span class="dropoff-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
+						<p class="dropoff-name">Community Center</p>
+						<a href="https://maps.app.goo.gl/C6dwb64iNjNPB2si7" class="text-link" target="_blank" rel="noopener">
+							341 Heald Ln. Fallbrook
+						</a>
+					</li>
+					<li class="dropoff-card">
+						<span class="dropoff-icon"><i class="fa-solid fa-hospital" aria-hidden="true"></i></span>
+						<p class="dropoff-name">Health &amp; Wellness Center</p>
+						<a href="https://maps.app.goo.gl/kfxLbUSMyRGHMvMB9" class="text-link" target="_blank" rel="noopener">
+							1636 E. Mission Rd. Fallbrook
 						</a>
 					</li>
 				</ul>
 			</div>
-		</div>
-	</nav>
+		</section>
 
-	<main id="main" class="page-main" role="main" tabindex="-1">
-		<div class="page-shell">
-			<section class="hero-panel hero-gradient donate-hero" aria-labelledby="donate-title">
-				<div class="hero-circle"></div>
-				<div class="hero-circle-sm"></div>
-				<div class="hero-content">
-					<p class="hero-kicker">Sight Campaign</p>
-					<h1 class="hero-title" id="donate-title">Helping Students See to Succeed</h1>
-					<p class="hero-copy">Clear vision can be life changing. Your donation helps provide eye exams, eyeglasses, and essential vision services for local students who need support to succeed in school.</p>
+		<!-- TAX NOTE -->
+		<section class="band band-white band-tight" aria-labelledby="tax-title">
+			<div class="wrap">
+				<div class="tax-note">
+					<h2 id="tax-title" class="tax-note-heading">
+						<i class="fa-solid fa-circle-info" aria-hidden="true"></i>Tax-deductible donation note
+					</h2>
+					<p>The Fallbrook Ranch Lions Club Foundation (EIN 41-4225752) is a tax-exempt organization under
+						Section 501(c)(3) of the Internal Revenue Code. Contributions to Fallbrook Ranch Lions Club
+						Foundation are tax-deductible as permitted by law. Contributions made directly to Fallbrook Ranch
+						Lions Club are not tax-deductible. All donations to the foundation benefit Fallbrook Ranch Lions
+						Club.</p>
 				</div>
-			</section>
+			</div>
+		</section>
 
-			<section id="how-your-gift-helps" class="section-card">
-				<div class="divider mb-5"><span class="divider-label">How You Can Help</span></div>
-				<h2 class="text-2xl font-bold text-navy mb-3">Support a local child&rsquo;s vision care</h2>
-				<p class="donate-copy mb-3">You can help a local child see more clearly and reach their full potential. Any amount you
-					can give helps.</p>
-
-				<ul class="donation-impact-grid mt-4">
-					<li class="donation-impact-card">
-						<span class="donation-impact-icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
-						<p class="donation-amount">$25</p>
-						<p class="donation-description">Can help offset the cost of a vision screening.</p>
-					</li>
-					<li class="donation-impact-card">
-						<span class="donation-impact-icon"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></span>
-						<p class="donation-amount">$50</p>
-						<p class="donation-description">Can contribute toward an eye exam.</p>
-					</li>
-					<li class="donation-impact-card">
-						<span class="donation-impact-icon"><i class="fa-solid fa-glasses" aria-hidden="true"></i></span>
-						<p class="donation-amount">$100</p>
-						<p class="donation-description">Can help provide a complete exam and a pair of glasses.</p>
-					</li>
-				</ul>
-
-				<div class="donate-cta-panel">
-					<div class="donate-cta-qr">
-						<img src="./images/qr/sight-campaign.png" alt="QR code linking to this Sight Campaign page"
-							class="donate-qr-image" width="208" height="208" loading="lazy">
-						<p class="donate-qr-caption">Save this code to share this page with others</p>
-					</div>
-
-					<div class="donate-cta-body">
-						<h3 class="donate-cta-title mb-2 text-xl">Give through our Sight Campaign page</h3>
-						<p class="donate-cta-copy">Donations made through the Fallbrook Ranch Lions Club Foundation support local
-							student vision care through the Fallbrook Ranch Lions Club.</p>
-
-						<div class="donate-cta-actions">
-							<a href="https://givebutter.com/vVKfD5" target="_blank" rel="noopener"
-								class="btn-primary btn-large donate-cta-button">
-								<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Donate on Givebutter
-							</a>
-							<a href="./files/FRLC Sight Campaign.pdf" target="_blank" rel="noopener"
-								class="btn-outline-navy donate-cta-button">
-								<i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Sight Campaign Flyer
-							</a>
-							<a href="./files/FRLC Sight Campaign-Spanish.pdf" target="_blank"
-								rel="noopener" class="btn-outline-navy donate-cta-button" hreflang="es" lang="es">
-								<i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Folleto en Espa&ntilde;ol
-							</a>
-						</div>
-					</div>
-				</div>
-			</section>
-
-            <section id="eyeglass-donations" class="section-card">
-                <div class="divider mb-5"><span class="divider-label">Eyeglass Donations</span></div>
-
-                <h2 class="text-2xl font-bold text-navy mb-3">Donate your used eyeglasses</h2>
-                <p class="donate-copy">
-                    Fallbrook Ranch Lions Club can take your used eyeglasses. Donated glasses are sorted, refurbished, and given
-                    free to patients who receive vision screenings.
-                </p>
-                <p class="donate-copy">
-                    Drop them off at any of our donation boxes:
-                </p>
-
-                <div class="donation-grid mt-4">
-                    <div class="donation-card">
-                        <p class="flex items-center gap-2 font-semibold text-navy text-md mb-1">
-                            <i class="fa-solid fa-store text-yellow-500" aria-hidden="true"></i> Major Market
-                        </p>
-                        <a href="https://maps.app.goo.gl/4CL1fu9BAEUeZvp2A" class="text-blue-700 text-md underline" target="_blank"
-                            rel="noopener">
-                            845 S. Main Ave. Fallbrook
-                        </a>
-                    </div>
-
-                    <div class="donation-card">
-                        <p class="flex items-center gap-2 font-semibold text-navy text-md mb-1">
-                            <i class="fa-solid fa-building-columns text-yellow-500" aria-hidden="true"></i> Community Center
-                        </p>
-                        <a href="https://maps.app.goo.gl/C6dwb64iNjNPB2si7" class="text-blue-700 text-md underline" target="_blank"
-                            rel="noopener">
-                            341 Heald Ln. Fallbrook
-                        </a>
-                    </div>
-
-                    <div class="donation-card">
-                        <p class="flex items-center gap-2 font-semibold text-navy text-md mb-1">
-                            <i class="fa-solid fa-hospital text-yellow-500" aria-hidden="true"></i> Health &amp; Wellness Center
-                        </p>
-                        <a href="https://maps.app.goo.gl/kfxLbUSMyRGHMvMB9" class="text-blue-700 text-md underline" target="_blank"
-                            rel="noopener">
-                            1636 E. Mission Rd. Fallbrook
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-			<section class="tax-note-card">
-				<h2 class="tax-note-title">Tax-deductible donation note</h2>
-				<p class="tax-note-copy">The Fallbrook Ranch Lions Club Foundation (EIN 41-4225752) is a tax-exempt organization under Section 501(c)(3) of the
-				Internal Revenue Code. Contributions to Fallbrook Ranch Lions Club Foundation are tax-deductible as permitted by law.
-				Contributions made directly to Fallbrook Ranch Lions Club are not tax-deductible. All donations to the foundation
-				benefit Fallbrook Ranch Lions Club.</p>
-			</section>
-		</div>
 	</main>
 	<footer class="site-footer">
-		<div class="site-footer-inner">
-			<img src="./images/logo/lionlogo_300.png" alt="Lions International logo" class="site-footer-logo" loading="lazy" />
-			<p class="site-footer-text">Fallbrook Ranch Lions Club is a volunteer service organization serving Fallbrook, CA.</p>
-			<p class="site-footer-credit">Website by <a href="https://dellaport.dev" target="_blank" rel="noopener" class="underline">Dellaport.dev</a>, a local Lions Club member.</p>
+		<div class="ftr-inner">
+			<div class="ftr-brand">
+				<img src="./images/logo/FRLC AvocadoLion-blue and gold.svg" alt="" class="ftr-logo" width="72" height="72" loading="lazy" />
+				<div>
+					<p class="ftr-name">Fallbrook Ranch Lions Club</p>
+					<p class="ftr-text">Fallbrook Ranch Lions Club is a volunteer service organization serving Fallbrook, CA.</p>
+				</div>
+			</div>
+
+			<nav class="ftr-col" aria-label="Footer">
+				<h2 class="ftr-heading">Explore</h2>
+				<ul class="ftr-links">
+					<li><a href="./index.html#about">About Us</a></li>
+					<li><a href="./index.html#volunteer">Volunteer</a></li>
+					<li><a href="./index.html#meetings">Meetings</a></li>
+					<li><a href="./calendar.html">Calendar</a></li>
+					<li><a href="./donate.html">Donate</a></li>
+				</ul>
+			</nav>
+
+			<div class="ftr-col">
+				<h2 class="ftr-heading">Meet With Us</h2>
+				<p class="ftr-text">2nd &amp; 4th Tuesday of the month<br>6:00 PM &ndash; 7:00 PM</p>
+				<p class="ftr-text">Community Health &amp; Wellness Center<br>1636 E. Mission Rd.<br>Fallbrook, CA 92028</p>
+			</div>
+		</div>
+
+		<div class="ftr-bottom">
+			<div class="ftr-bottom-inner">
+				<a href="https://lionsclubs.org" target="_blank" rel="noopener" class="ftr-lci">
+					<img src="./images/logo/lionlogo_300.png" alt="" width="40" height="40" loading="lazy" />
+					<span>Part of Lions Clubs International</span>
+				</a>
+				<p class="ftr-credit">Website by <a href="https://dellaport.dev" target="_blank" rel="noopener">Dellaport.dev</a>, a local Lions Club member.</p>
+			</div>
 		</div>
 	</footer>
 </body>

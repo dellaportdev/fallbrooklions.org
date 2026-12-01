@@ -374,7 +374,9 @@ const getCalendarEvents = () => {
         room: set.room,
         links: set.links || [],
         showInList: set.showInList,
-        isRecurring: true
+        isRecurring: true,
+        seriesId: set.id,
+        repeatLabel: set.repeatLabel || ''
     });
 
     if (typeof calendarRecurringEventSets !== 'undefined') {
@@ -409,10 +411,241 @@ const isPastEvent = event => {
     return end ? end < new Date() : false;
 };
 
-// Formats the public event count label.
-const getEventCountLabel = (count, year) => count === 1
-    ? `1 public event for ${year}`
-    : `${count} public events for ${year}`;
+// Checks whether an event is a holiday or general observance.
+const isHolidayEvent = event => [
+    'federal-holiday',
+    'california-holiday',
+    'observance'
+].indexOf(event.category) !== -1;
+
+// Finds which filter button (from calendarFilterGroups) an event belongs to.
+const getFilterGroupId = event => {
+    if (typeof calendarFilterGroups === 'undefined') return '';
+
+    const group = (calendarFilterGroups || []).find(item => {
+        return (item.categories || []).indexOf(event.category) !== -1;
+    });
+
+    return group ? group.id : '';
+};
+
+// Pacific time offset from UTC in minutes for a local date and hour.
+// Daylight time runs from 2 AM on the second Sunday of March to 2 AM on the first Sunday of November.
+const getPacificOffsetMinutes = (year, month, day, hour) => {
+    const firstSunday = monthIndex => {
+        const weekday = new Date(Date.UTC(year, monthIndex, 1)).getUTCDay();
+
+        return 1 + ((7 - weekday) % 7);
+    };
+    const dstStart = (3 * 100 + firstSunday(2) + 7) * 100 + 2;
+    const dstEnd = (11 * 100 + firstSunday(10)) * 100 + 2;
+    const stamp = (month * 100 + day) * 100 + hour;
+
+    return stamp >= dstStart && stamp < dstEnd ? -420 : -480;
+};
+
+const pad2 = value => String(value).padStart(2, '0');
+
+// Splits a stored "YYYY-MM-DDTHH:MM:SS" value into numbers.
+const getLocalParts = value => {
+    const [dateValue, timeValue = '00:00:00'] = String(value).split('T');
+    const [year, month, day] = dateValue.split('-').map(Number);
+    const [hour = 0, minute = 0, second = 0] = timeValue.split(':').map(Number);
+
+    return { year, month, day, hour, minute, second };
+};
+
+// Converts a Pacific local time to a UTC Date.
+const pacificToUtcDate = value => {
+    const p = getLocalParts(value);
+    const offset = getPacificOffsetMinutes(p.year, p.month, p.day, p.hour);
+
+    return new Date(Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - offset * 60000);
+};
+
+// Formats a Date as a UTC calendar stamp: 20261205T170000Z.
+const formatUtcStamp = date => `${date.getUTCFullYear()}${pad2(date.getUTCMonth() + 1)}${pad2(date.getUTCDate())}T${pad2(date.getUTCHours())}${pad2(date.getUTCMinutes())}${pad2(date.getUTCSeconds())}Z`;
+
+// Formats a local date value as 20261205.
+const formatDateStamp = value => {
+    const p = getLocalParts(value);
+
+    return `${p.year}${pad2(p.month)}${pad2(p.day)}`;
+};
+
+// Gets the day after a local date value as 20261213 (calendar all-day events end the next day).
+const getNextDateStamp = value => {
+    const p = getLocalParts(value);
+    const next = new Date(p.year, p.month - 1, p.day + 1);
+
+    return `${next.getFullYear()}${pad2(next.getMonth() + 1)}${pad2(next.getDate())}`;
+};
+
+// Formats a Pacific local time as ISO 8601 with its offset, for search engines.
+const formatIsoWithOffset = value => {
+    const p = getLocalParts(value);
+    const offset = getPacificOffsetMinutes(p.year, p.month, p.day, p.hour);
+
+    return `${p.year}-${pad2(p.month)}-${pad2(p.day)}T${pad2(p.hour)}:${pad2(p.minute)}:00${offset === -420 ? '-07:00' : '-08:00'}`;
+};
+
+// Treats an event as all-day when it says so or has no time.
+const isAllDayEvent = event => Boolean(event.allDay) || !hasTimeComponent(event.start);
+
+// Joins a location name and address without repeating the name.
+const getLocationText = event => [event.locationName, event.locationAddress]
+    .filter(Boolean)
+    .join(', ');
+
+// Builds a Google Maps search link for an event's location.
+const getMapsUrl = event => {
+    const location = getLocationText(event);
+
+    return location
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`
+        : '';
+};
+
+// Plain-text description used in calendar files and links.
+const getEventDescription = event => {
+    const parts = [];
+
+    if (event.summary) parts.push(event.summary);
+    if (event.room) parts.push(event.room);
+    parts.push('Fallbrook Ranch Lions Club calendar: https://fallbrooklions.org/calendar.html');
+
+    return parts.join('\n\n');
+};
+
+// Builds a Google Calendar "add event" link.
+const getGoogleCalendarUrl = event => {
+    let dates;
+
+    if (isAllDayEvent(event)) {
+        dates = `${formatDateStamp(event.start)}/${getNextDateStamp(event.end || event.start)}`;
+    } else {
+        const start = pacificToUtcDate(event.start);
+        const end = event.end && hasTimeComponent(event.end)
+            ? pacificToUtcDate(event.end)
+            : new Date(start.getTime() + 60 * 60 * 1000);
+
+        dates = `${formatUtcStamp(start)}/${formatUtcStamp(end)}`;
+    }
+
+    const params = [
+        'action=TEMPLATE',
+        `text=${encodeURIComponent(event.title)}`,
+        `dates=${dates}`,
+        `details=${encodeURIComponent(getEventDescription(event))}`,
+        `location=${encodeURIComponent(getLocationText(event))}`,
+        'ctz=America/Los_Angeles'
+    ];
+
+    return `https://calendar.google.com/calendar/render?${params.join('&')}`;
+};
+
+// Escapes text for a calendar (.ics) file.
+const escapeIcsText = value => String(value || '')
+    .replace(/\\/g, '\\\\')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+    .replace(/\r?\n/g, '\\n');
+
+// Folds long calendar-file lines at 73 characters, as the format expects.
+const foldIcsLine = line => {
+    const parts = [];
+    let rest = line;
+
+    while (rest.length > 73) {
+        parts.push(rest.slice(0, 73));
+        rest = ' ' + rest.slice(73);
+    }
+
+    parts.push(rest);
+
+    return parts.join('\r\n');
+};
+
+// Builds the text of a calendar (.ics) file that phones and computers can import.
+const buildIcsFile = event => {
+    const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Fallbrook Ranch Lions Club//Events Calendar//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:${event.id}` + '@' + 'fallbrooklions.org',
+        `DTSTAMP:${formatUtcStamp(new Date())}`
+    ];
+
+    if (isAllDayEvent(event)) {
+        lines.push(`DTSTART;VALUE=DATE:${formatDateStamp(event.start)}`);
+        lines.push(`DTEND;VALUE=DATE:${getNextDateStamp(event.end || event.start)}`);
+    } else {
+        lines.push(`DTSTART:${formatUtcStamp(pacificToUtcDate(event.start))}`);
+
+        if (event.end && hasTimeComponent(event.end)) {
+            lines.push(`DTEND:${formatUtcStamp(pacificToUtcDate(event.end))}`);
+        }
+    }
+
+    lines.push(`SUMMARY:${escapeIcsText(event.title)}`);
+    lines.push(`DESCRIPTION:${escapeIcsText(getEventDescription(event))}`);
+
+    if (getLocationText(event)) {
+        lines.push(`LOCATION:${escapeIcsText(getLocationText(event))}`);
+    }
+
+    lines.push('URL:https://fallbrooklions.org/calendar.html');
+    lines.push('END:VEVENT');
+    lines.push('END:VCALENDAR');
+
+    return lines.map(foldIcsLine).join('\r\n') + '\r\n';
+};
+
+// Turns an event title into a safe file name.
+const getEventFileName = event => `${String(event.title || 'event')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60) || 'event'}.ics`;
+
+// Builds schema.org Event data so search engines can show upcoming events.
+const buildEventStructuredData = events => events
+    .filter(event => event.locationName || event.locationAddress)
+    .map(event => {
+        const data = {
+            '@context': 'https://schema.org',
+            '@type': 'Event',
+            name: event.title,
+            startDate: isAllDayEvent(event)
+                ? event.start.slice(0, 10)
+                : formatIsoWithOffset(event.start),
+            eventStatus: 'https://schema.org/EventScheduled',
+            eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            location: {
+                '@type': 'Place',
+                name: event.locationName || event.locationAddress,
+                address: event.locationAddress || event.locationName
+            },
+            description: event.summary || event.title,
+            organizer: {
+                '@type': 'Organization',
+                name: 'Fallbrook Ranch Lions Club',
+                url: 'https://fallbrooklions.org'
+            },
+            url: `https://fallbrooklions.org/calendar.html#event-${event.id}`
+        };
+
+        if (event.end) {
+            data.endDate = isAllDayEvent(event)
+                ? event.end.slice(0, 10)
+                : formatIsoWithOffset(event.end);
+        }
+
+        return data;
+    });
 
 window.CalendarUtils = {
     monthNames,
@@ -428,5 +661,12 @@ window.CalendarUtils = {
     getCategory,
     isPublicEvent,
     isPastEvent,
-    getEventCountLabel
+    isHolidayEvent,
+    getFilterGroupId,
+    isAllDayEvent,
+    getMapsUrl,
+    getGoogleCalendarUrl,
+    buildIcsFile,
+    getEventFileName,
+    buildEventStructuredData
 };

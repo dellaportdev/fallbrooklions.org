@@ -1,150 +1,193 @@
-.donation-impact-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
+/*
+  Donate page styles (donate.html only).
+  Builds on src/sections.css, which provides the bands, headings, buttons and colors.
+*/
+
+/* ---------- QR card in the hero ---------- */
+
+.qr-card {
+	max-width: 17rem;
+	margin: 2.5rem 0 0;
+	padding: 1.25rem;
+	border: 1px solid var(--paper-edge);
+	border-radius: 0.5rem;
+	background: #fff;
+	box-shadow: 0.85rem 0.85rem 0 var(--gold);
+	text-align: center;
 }
 
-.donation-impact-card {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-        "icon amount"
-        "icon description";
-    align-items: center;
-    column-gap: 1rem;
-    border-radius: 0.75rem;
-    border: 1px solid #e5e7eb;
-    background: #f9fafb;
-    padding: 1rem 1.25rem;
+.qr-card-image {
+	display: block;
+	width: 13rem;
+	height: 13rem;
+	max-width: 100%;
+	margin: 0 auto;
 }
 
-.donation-impact-icon {
-    grid-area: icon;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 9999px;
-    background: #fef9c3;
-    color: var(--navy);
-    font-size: 1.125rem;
+.qr-card-caption {
+	margin-top: 0.75rem;
+	font-size: 1rem;
+	line-height: 1.4;
+	font-weight: 600;
+	color: var(--ink-soft);
 }
 
-.donation-amount {
-    grid-area: amount;
-    margin: 0;
-    font-family: 'Lora', serif;
-    font-size: 1.75rem;
-    font-weight: 700;
-    line-height: 1.15;
-    color: var(--navy);
+/* ---------- Gift amounts ---------- */
+
+.impact-grid,
+.dropoff-grid {
+	list-style: none;
+	margin: 2rem 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-gap: 1rem;
+	gap: 1rem;
 }
 
-.donation-description {
-    grid-area: description;
-    margin: 0.125rem 0 0;
-    font-size: 0.95rem;
-    line-height: 1.4;
-    color: #4b5563;
+.impact-card {
+	position: relative;
+	padding: 1.25rem 1.25rem 1.25rem 5rem;
+	border: 1px solid var(--paper-edge);
+	border-top: 4px solid var(--gold);
+	border-radius: 0.5rem;
+	background: var(--paper);
 }
 
-.donate-cta-panel {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-    margin-top: 1.75rem;
-    border-radius: 0.75rem;
-    border: 1px solid #e5e7eb;
-    background: #f9fafb;
-    padding: 1.5rem;
-    text-align: center;
+.impact-icon,
+.dropoff-icon {
+	display: block;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 9999px;
+	background: #fff;
+	border: 2px solid var(--gold);
+	color: var(--heading);
+	font-size: 1.1rem;
+	line-height: 2.45rem;
+	text-align: center;
 }
 
-.donate-cta-qr {
-    flex-shrink: 0;
+.impact-icon {
+	position: absolute;
+	left: 1.25rem;
+	top: 1.4rem;
 }
 
-.donate-qr-image {
-    display: block;
-    width: 13rem;
-    height: 13rem;
-    max-width: 100%;
-    margin: 0 auto;
-    border-radius: 0.5rem;
-    border: 1px solid #e5e7eb;
-    background: #fff;
-    padding: 0.5rem;
+.impact-amount {
+	font-family: 'Lora', serif;
+	font-size: 2rem;
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--heading);
 }
 
-.donate-qr-caption {
-    max-width: 13rem;
-    margin: 0.625rem auto 0;
-    font-size: 0.875rem;
-    line-height: 1.3;
-    font-weight: 600;
-    color: #4b5563;
+.impact-text {
+	margin-top: 0.35rem !important;
+	color: var(--ink-soft);
+	line-height: 1.45;
 }
 
-.donate-cta-body {
-    flex: 1 1 auto;
+/* ---------- Give panel ---------- */
+
+.give-panel {
+	margin-top: 2.5rem;
+	padding: 2rem 1.5rem;
+	border-radius: 0.5rem;
 }
 
-.donate-cta-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 1rem;
+.give-panel .sub-title {
+	color: #fff;
+	margin-bottom: 0.6rem !important;
 }
+
+.give-panel p {
+	max-width: 40rem;
+	color: #e3ebf5;
+}
+
+/* ---------- Eyeglass drop-off boxes ---------- */
+
+.dropoff-card {
+	padding: 1.25rem;
+	border: 1px solid var(--paper-edge);
+	border-radius: 0.5rem;
+	background: #fff;
+}
+
+.dropoff-icon {
+	margin-bottom: 0.75rem;
+}
+
+.dropoff-name {
+	font-weight: 600;
+	color: var(--ink);
+}
+
+/* ---------- Tax note ---------- */
+
+.band-tight {
+	padding-top: 2.5rem;
+	padding-bottom: 2.5rem;
+}
+
+.tax-note {
+	padding: 1.25rem 1.5rem;
+	border-left: 5px solid var(--gold);
+	border-radius: 0.375rem;
+	background: var(--paper);
+}
+
+.tax-note-heading {
+	font-size: 1.2rem !important;
+	line-height: 1.3;
+	margin-bottom: 0.5rem !important;
+}
+
+.tax-note-heading i {
+	margin-right: 0.5rem;
+	color: var(--gold-text);
+}
+
+.tax-note p {
+	font-size: 1rem;
+	line-height: 1.6;
+	color: var(--ink-soft);
+}
+
+/* ---------- Wider screens ---------- */
 
 @media (min-width: 768px) {
-    .donation-impact-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1rem;
-    }
+	.impact-grid,
+	.dropoff-grid {
+		grid-template-columns: 1fr 1fr 1fr;
+	}
 
-    .donation-impact-card {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "icon"
-            "amount"
-            "description";
-        align-items: start;
-        row-gap: 0.5rem;
-        padding: 1.5rem 1.25rem;
-        border-top: 4px solid var(--gold-soft);
-        text-align: center;
-    }
+	.impact-card {
+		padding: 1.5rem 1.25rem;
+		text-align: center;
+	}
 
-    .donation-impact-icon {
-        margin: 0 auto;
-        width: 3rem;
-        height: 3rem;
-        font-size: 1.25rem;
-    }
+	.impact-icon {
+		position: static;
+		width: 3rem;
+		height: 3rem;
+		margin: 0 auto 0.75rem;
+		line-height: 2.7rem;
+	}
 
-    .donation-amount {
-        font-size: 2.25rem;
-    }
+	.impact-amount {
+		font-size: 2.4rem;
+	}
 
-    .donate-cta-panel {
-        flex-direction: row;
-        align-items: center;
-        text-align: left;
-        padding: 2rem;
-    }
+	.give-panel {
+		padding: 2.5rem;
+	}
+}
 
-    .donate-qr-image {
-        width: 11rem;
-        height: 11rem;
-    }
-
-    .donate-cta-actions {
-        justify-content: flex-start;
-    }
+@media (min-width: 960px) {
+	.qr-card {
+		flex: 0 0 auto;
+		margin: 0 0.85rem 0 0;
+	}
 }
