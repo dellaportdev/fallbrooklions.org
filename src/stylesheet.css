@@ -455,7 +455,6 @@ main[tabindex]:focus-visible {
 
 .ftr-text {
 	margin: 0;
-	max-width: 24rem;
 	color: #dbe4ef;
 }
 
@@ -536,7 +535,22 @@ main[tabindex]:focus-visible {
 	outline-offset: 2px;
 }
 
+@media (max-width: 767px) {
+	.ftr-col {
+		display: none;
+	}
+
+	.ftr-inner {
+		padding-top: 2rem;
+		padding-bottom: 1.5rem;
+	}
+}
+
 @media (min-width: 768px) {
+	.ftr-text {
+		max-width: 24rem;
+	}
+
 	.ftr-inner {
 		grid-template-columns: 2fr 1fr 1.4fr;
 		grid-gap: 3rem;
