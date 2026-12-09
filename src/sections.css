@@ -615,7 +615,7 @@
 	padding: 1.5rem;
 	border: 1px solid var(--paper-edge);
 	border-radius: 0.5rem;
-	background: var(--paper);
+	background: #fff;
 }
 
 .portal .sub-title {
@@ -624,6 +624,53 @@
 
 .portal .actions {
 	margin-top: 1rem;
+}
+
+/* ---------- Eyeglass drop-off boxes ---------- */
+
+.dropoff-grid {
+	list-style: none;
+	margin: 2rem 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-gap: 0.75rem;
+	gap: 0.75rem;
+}
+
+.dropoff-card {
+	position: relative;
+	min-height: 2.5rem;
+	padding: 0.85rem 1rem 0.85rem 4rem;
+	border: 1px solid var(--paper-edge);
+	border-radius: 0.5rem;
+	background: var(--paper);
+	line-height: 1.35;
+}
+
+.band-paper .dropoff-card {
+	background: #fff;
+}
+
+.dropoff-icon {
+	position: absolute;
+	left: 1rem;
+	top: 50%;
+	margin-top: -1.25rem;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 9999px;
+	background: #fff;
+	border: 2px solid var(--gold);
+	color: var(--heading);
+	font-size: 1rem;
+	line-height: 2.2rem;
+	text-align: center;
+}
+
+.dropoff-name {
+	font-weight: 600;
+	color: var(--ink);
 }
 
 /* ---------- Wider screens ---------- */
@@ -655,6 +702,10 @@
 }
 
 @media (min-width: 768px) {
+	.dropoff-grid {
+		grid-template-columns: 1fr 1fr 1fr;
+	}
+
 	.band {
 		padding-top: 4.5rem;
 		padding-bottom: 4.5rem;

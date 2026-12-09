@@ -34,8 +34,7 @@
 
 /* ---------- Gift amounts ---------- */
 
-.impact-grid,
-.dropoff-grid {
+.impact-grid {
 	list-style: none;
 	margin: 2rem 0 0;
 	padding: 0;
@@ -54,8 +53,7 @@
 	background: var(--paper);
 }
 
-.impact-icon,
-.dropoff-icon {
+.impact-icon {
 	display: block;
 	width: 2.75rem;
 	height: 2.75rem;
@@ -106,24 +104,6 @@
 	color: #e3ebf5;
 }
 
-/* ---------- Eyeglass drop-off boxes ---------- */
-
-.dropoff-card {
-	padding: 1.25rem;
-	border: 1px solid var(--paper-edge);
-	border-radius: 0.5rem;
-	background: #fff;
-}
-
-.dropoff-icon {
-	margin-bottom: 0.75rem;
-}
-
-.dropoff-name {
-	font-weight: 600;
-	color: var(--ink);
-}
-
 /* ---------- Tax note ---------- */
 
 .band-tight {
@@ -158,8 +138,7 @@
 /* ---------- Wider screens ---------- */
 
 @media (min-width: 768px) {
-	.impact-grid,
-	.dropoff-grid {
+	.impact-grid {
 		grid-template-columns: 1fr 1fr 1fr;
 	}
 
